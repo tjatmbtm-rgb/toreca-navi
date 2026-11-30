@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#7d2118">
+<meta name="color-scheme" content="light">
+<title>ポケカ｜トレカ買取ナビ（3タイトル統合）</title>
+<meta name="description" content="ポケカ・ワンピース・ヴァイスシュヴァルツの買取・販売価格を、大須・沖縄・北海道・ネットで比較する統合ナビ。2026年11月30日時点で確認できた価格のみ掲載。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="トレカ買取ナビ">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="トレカ買取ナビ｜ポケカ・ワンピース・ヴァイス 買取価格を比較">
+<meta property="og:description" content="大須・沖縄・北海道・ネットの店舗とネット買取を横断。3タイトルの買取価格を、確認日つきで比較できます（2026年11月30日時点）。">
+<meta property="og:image" content="https://tjatmbtm-rgb.github.io/toreca-navi/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="トレカ買取ナビ ポケカ・ワンピース・ヴァイス 統合">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="トレカ買取ナビ｜ポケカ・ワンピース・ヴァイス">
+<meta name="twitter:description" content="3タイトルの買取価格を、大須・沖縄・北海道・ネットで比較。店舗別・確認日つき。">
+<meta name="twitter:image" content="https://tjatmbtm-rgb.github.io/toreca-navi/ogp.png">
+<meta name="twitter:image:alt" content="トレカ買取ナビ ポケカ・ワンピース・ヴァイス 統合">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2312325a'/%3E%3Crect x='11' y='17' width='26' height='34' rx='5' fill='%23fdf6ea' transform='rotate(-9 24 34)'/%3E%3Crect x='27' y='13' width='27' height='35' rx='5' fill='%23cf3a2b'/%3E%3Cpath d='M40.5 23.5l2.7 5.5 6 .9-4.4 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6-4.4-4.2 6-.9z' fill='%23f6e6b8'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1c2128;
+    --muted:#6f7681;
+    --line:#e8e2d6;
+    --paper:#fffdf9;
+    --shadow:0 2px 10px rgba(35,28,18,.05);
+    --shadow-lg:0 14px 44px rgba(20,25,35,.2);
+    --radius:16px;
+    --green:#0b7a55;
+    --bad:#b3261e;
+  }
+  body[data-game="pokeca"]{
+    --tint:#fbf5ea; --a:#cf3a2b; --a-dark:#9c2318; --a-soft:#fbe7df; --a2:#e8a81c;
+    --hero1:#7d2118; --hero2:#2f0d08; --hero-ink:#fff8ec;
+  }
+  body[data-game="onepiece"]{
+    --tint:#f7f3ea; --a:#c8102e; --a-dark:#8f0a20; --a-soft:#fbe3e7; --a2:#e2b34a;
+    --hero1:#12325a; --hero2:#061426; --hero-ink:#f4f8ff;
+  }
+  body[data-game="weiss"]{
+    --tint:#f7f3fa; --a:#6a3fa0; --a-dark:#4a2875; --a-soft:#efe6f8; --a2:#c9a227;
+    --hero1:#33204f; --hero2:#120a20; --hero-ink:#f8f3ff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","YuGothic","Noto Sans JP",sans-serif;
+    background:var(--tint); color:var(--ink); font-size:14px; line-height:1.55;
+    letter-spacing:.01em; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  }
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--a);outline-offset:2px;border-radius:6px}
+  .app{
+    max-width:540px;margin:0 auto;min-height:100vh;min-height:100dvh;
+    background:var(--paper);position:relative;box-shadow:0 0 40px rgba(0,0,0,.06);
+    padding-bottom:calc(72px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;
+  }
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:40;background:rgba(255,253,249,.94);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar{display:flex;align-items:center;gap:9px;padding:9px 13px 7px}
+  .brand{display:flex;align-items:center;gap:9px;min-width:0;flex:1;text-align:left}
+  .brand-mark{
+    width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+    font-size:18px;color:#fff;background:linear-gradient(145deg,var(--hero1),var(--hero2));
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 3px 9px rgba(0,0,0,.12);
+  }
+  .brand-copy{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .brand-title{font-size:16px;font-weight:800;line-height:1.15;letter-spacing:.02em;white-space:nowrap}
+  .brand-sub{font-size:9.5px;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .game-btn{
+    flex:0 0 auto;display:flex;align-items:center;gap:7px;padding:5px 8px 5px 9px;
+    border:1px solid var(--line);border-radius:999px;background:#fff;box-shadow:var(--shadow);
+    min-height:36px;transition:transform .12s,box-shadow .15s;
+  }
+  .game-btn:active{transform:scale(.97)}
+  .game-btn .dot{width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 0 3px var(--a-soft);flex:0 0 auto}
+  .gb-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;min-width:0}
+  .gb-head{font-size:8px;font-weight:700;color:var(--muted);letter-spacing:.04em;white-space:nowrap}
+  .gb-name{display:flex;align-items:center;gap:3px;font-size:11px;font-weight:800;white-space:nowrap}
+  .gb-name b{font-weight:800}
+  .caret{font-size:8px;color:var(--muted);transform:translateY(1px)}
+  .areas{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 10px 9px}
+  .area-pill{
+    height:32px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    display:flex;align-items:center;justify-content:center;gap:2px;color:#4b5563;
+    font-size:11px;font-weight:700;white-space:nowrap;transition:background .15s,color .15s;
+  }
+  .area-pill .cnt{font-size:8.5px;font-weight:700;color:#9aa1ab}
+  .area-pill[aria-pressed="true"]{background:var(--hero1);border-color:var(--hero1);color:#fff}
+  .area-pill[aria-pressed="true"] .cnt{color:rgba(255,255,255,.68)}
+  main{padding:12px 12px 8px;flex:1 0 auto}
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;border-radius:20px;padding:14px 15px 13px;
+    color:var(--hero-ink);background:var(--hero1);background:
+      radial-gradient(120% 120% at 100% 0%,color-mix(in srgb,var(--a2) 34%,transparent),transparent 56%),
+      linear-gradient(155deg,var(--hero1),var(--hero2) 80%);
+    box-shadow:0 10px 28px rgba(0,0,0,.16);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-38px;bottom:-52px;width:158px;height:158px;border-radius:50%;
+    border:19px solid rgba(255,255,255,.07);pointer-events:none;
+  }
+  .hero-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9px;letter-spacing:.09em;color:rgba(255,255,255,.7)}
+  .hero-chip{
+    border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 7px;
+    font-size:8.5px;letter-spacing:.04em;white-space:nowrap;background:rgba(255,255,255,.08);
+  }
+  .hero h1{font-size:21px;line-height:1.28;margin:6px 0 3px;letter-spacing:.02em;font-weight:800;position:relative;z-index:1}
+  .hero h1 em{font-style:normal;color:var(--a2)}
+  .hero-lead{font-size:11px;line-height:1.6;color:rgba(255,255,255,.82);margin:0 0 11px;position:relative;z-index:1}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px;position:relative;z-index:1}
+  .hero-stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.13);border-radius:11px;padding:6px 8px;min-width:0}
+  .hero-stat b{display:block;font-size:14.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .hero-stat span{display:block;font-size:8.5px;color:rgba(255,255,255,.68);white-space:nowrap}
+  .hero-pick{
+    position:relative;z-index:1;display:flex;align-items:center;gap:9px;width:100%;text-align:left;
+    background:rgba(255,255,255,.97);color:var(--ink);border-radius:13px;padding:8px 10px;
+    box-shadow:0 4px 14px rgba(0,0,0,.14);
+  }
+  .hp-tag{
+    display:inline-block;font-size:8px;font-weight:800;color:var(--a-dark);background:var(--a-soft);
+    border-radius:999px;padding:2px 6px;white-space:nowrap;margin-bottom:2px;letter-spacing:.02em;
+  }
+  .hp-body{min-width:0;flex:1;display:block}
+  .hp-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+  .hp-meta{display:block;font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .hp-price{flex:0 0 auto;text-align:right;line-height:1.15;align-self:center}
+  .hp-price b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+  .hp-price small{display:block;font-size:8.5px;color:var(--muted);white-space:nowrap}
+  /* ---------- search ---------- */
+  .searchbar{display:flex;gap:6px;margin:14px 0 7px}
+  .field{
+    flex:1;min-width:0;display:flex;align-items:center;gap:7px;background:#fff;
+    border:1px solid var(--line);border-radius:12px;padding:0 10px;box-shadow:var(--shadow);
+  }
+  .field svg{width:16px;height:16px;flex:0 0 auto;color:var(--muted)}
+  .field input{border:0;outline:0;background:none;width:100%;min-width:0;height:40px;font-size:13px;color:var(--ink)}
+  .field input::placeholder{color:#a4a9b1}
+  .field input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+  .field .clr{display:none;width:22px;height:22px;border-radius:50%;background:#eee8dc;color:#6b7280;font-size:12px;font-weight:700;flex:0 0 auto;place-items:center}
+  .field:focus-within .clr,.field input:not(:placeholder-shown) ~ .clr{display:grid}
+  .searchbar .go{
+    flex:0 0 auto;background:var(--hero1);color:#fff;border-radius:12px;padding:0 13px;
+    font-size:11.5px;font-weight:800;box-shadow:var(--shadow);
+  }
+  .searchbar .go:active{transform:scale(.97)}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:6px 11px;font-size:10.5px;font-weight:700;color:#4b5563;white-space:nowrap;
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  .chip .n{font-size:8.5px;color:var(--muted);margin-left:2px;font-weight:700}
+  .chip[aria-pressed="true"]{background:var(--a-soft);border-color:color-mix(in srgb,var(--a) 35%,#fff);color:var(--a-dark)}
+  .chip[aria-pressed="true"] .n{color:var(--a-dark);opacity:.7}
+  /* ---------- quick ---------- */
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 4px}
+  .quick button{
+    background:#fff;border:1px solid var(--line);border-radius:13px;padding:8px 2px 6px;
+    display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:var(--shadow);
+    min-height:56px;transition:transform .12s,background .15s;
+  }
+  .quick button:active{transform:scale(.96);background:var(--a-soft)}
+  .quick .qi{font-size:16px;line-height:1}
+  .quick .ql{font-size:9px;font-weight:800;color:#3f4652;white-space:nowrap;letter-spacing:-.01em}
+  /* ---------- sections ---------- */
+  .section{margin:18px 0 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 7px}
+  .sec-head h2{font-size:15px;font-weight:800;letter-spacing:.01em;line-height:1.3;display:flex;align-items:center;gap:6px;min-width:0}
+  .sec-head h2 .tag{font-size:8.5px;font-weight:800;color:var(--a-dark);background:var(--a-soft);border-radius:999px;padding:2px 6px;white-space:nowrap}
+  .sec-head .sub{display:block;font-size:9px;font-weight:600;color:var(--muted);margin-top:1px}
+  .sec-head .more{font-size:10px;font-weight:800;color:var(--a-dark);white-space:nowrap;flex:0 0 auto}
+  .list{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  .row{display:grid;grid-template-columns:1fr;border-bottom:1px solid #f1ece2}
+  .row:last-child{border-bottom:0}
+  .row-main{
+    display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:8px;
+    padding:9px 10px;text-align:left;width:100%;min-height:48px;
+  }
+  .row-main.no-rank{grid-template-columns:minmax(0,1fr) auto}
+  .row-main:active{background:#faf6ee}
+  .rank{font-size:10px;font-weight:800;color:#a2a8b1;text-align:center;font-variant-numeric:tabular-nums}
+  .rank.r1{color:#b8860b;font-size:11px}
+  .rank.r2{color:#8b8f97;font-size:11px}
+  .rank.r3{color:#a4683a;font-size:11px}
+  .cbody{min-width:0}
+  .cname{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+  .cmeta{display:block;font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;margin-top:1px}
+  .cmeta.two{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45}
+  .price{text-align:right;line-height:1.2;white-space:nowrap}
+  .price b{font-size:13px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .price small{display:block;font-size:8.5px;color:var(--muted);margin-top:1px}
+  .price .diff{color:var(--green);font-size:10px;font-weight:800}
+  .empty{
+    background:#fff;border:1px dashed var(--line);border-radius:14px;padding:16px 14px;
+    text-align:center;color:var(--muted);font-size:10.5px;line-height:1.65;
+  }
+  .empty .e-icon{display:block;font-size:21px;margin-bottom:3px}
+  .empty b{color:var(--ink);font-size:11.5px;display:block;margin-bottom:2px}
+  /* ---------- shop strip ---------- */
+  .strip{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 6px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .strip::-webkit-scrollbar{display:none}
+  .shop-card{
+    flex:0 0 150px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:9px 10px;text-align:left;display:flex;flex-direction:column;gap:2px;
+    box-shadow:var(--shadow);min-height:84px;
+  }
+  .shop-card:active{background:#faf6ee}
+  .sc-area{font-size:8px;font-weight:800;color:var(--a-dark);letter-spacing:.05em}
+  .sc-name{font-size:11px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:29px}
+  .sc-meta{font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:auto}
+  .sc-link{font-size:9px;font-weight:800;color:var(--a-dark);margin-top:2px}
+  /* ---------- price pills ---------- */
+  .pricebar{display:flex;gap:5px;overflow-x:auto;padding:1px 1px 4px;scrollbar-width:none}
+  .pricebar::-webkit-scrollbar{display:none}
+  .ppill{
+    flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:5px 9px;font-size:9.5px;font-weight:700;color:#4b5563;white-space:nowrap;
+  }
+  .ppill[aria-pressed="true"]{background:var(--hero1);border-color:var(--hero1);color:#fff}
+  /* ---------- notices ---------- */
+  .notices{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 11px;box-shadow:var(--shadow)}
+  .notice{display:flex;gap:8px;padding:8px 0;border-bottom:1px dashed #eee7da;text-align:left;width:100%}
+  .notice:last-child{border-bottom:0}
+  .notice .nd{flex:0 0 32px;font-size:8.5px;color:var(--muted);font-weight:700;padding-top:1px;font-variant-numeric:tabular-nums}
+  .notice .nt{font-size:10px;line-height:1.55;color:#333a44;min-width:0}
+  .notice .nt b{font-size:9px;color:var(--a-dark);font-weight:800;display:block;margin-bottom:1px}
+  /* ---------- mini cards ---------- */
+  .mini-strip{display:flex;gap:8px;overflow-x:auto;padding:1px 1px 6px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .mini-strip::-webkit-scrollbar{display:none}
+  .mini{
+    flex:0 0 134px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:9px;text-align:left;display:flex;flex-direction:column;gap:3px;
+    box-shadow:var(--shadow);min-height:118px;
+  }
+  .mini:active{background:#faf6ee}
+  .mini .rs{align-self:flex-start;font-size:8px;font-weight:800;border-radius:5px;padding:1.5px 5px;background:var(--a-soft);color:var(--a-dark)}
+  .mini .mn{font-size:11px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}
+  .mini .mp{font-size:14px;font-weight:800;margin-top:auto;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mini .ms{font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* ---------- data note ---------- */
+  .data-note{
+    margin:18px 0 6px;background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:9px 12px;font-size:9.5px;line-height:1.7;color:var(--muted);
+  }
+  .data-note summary{font-size:10.5px;font-weight:800;color:var(--ink);cursor:pointer;list-style:none;display:flex;align-items:center;gap:5px}
+  .data-note summary::-webkit-details-marker{display:none}
+  .data-note summary::after{content:"＋";margin-left:auto;font-size:10px;color:var(--muted)}
+  .data-note[open] summary::after{content:"−"}
+  .data-note p{margin:6px 0 0}
+  .data-note ul{margin:5px 0 0;padding-left:16px}
+  .data-note li{margin:2px 0}
+  .disclaimer{
+    display:flex;gap:6px;align-items:flex-start;margin:10px 2px 0;padding:7px 10px;
+    background:#fff8e6;border:1px solid #efdfb4;border-radius:10px;
+    font-size:9px;line-height:1.55;color:#6d5a2a;
+  }
+  .disclaimer .di{flex:0 0 auto;font-weight:800;color:#9a7714}
+  .site-foot{padding:6px 12px 8px}
+  .site-foot .disclaimer{margin:0 0 6px}
+  .foot{text-align:center;font-size:8.5px;color:#a8adb5;padding:4px 0 4px;line-height:1.7}
+  /* ---------- tabbar ---------- */
+  .tabbar{
+    position:fixed;bottom:0;left:0;right:0;z-index:50;max-width:540px;margin:0 auto;
+    background:rgba(255,253,249,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);
+    padding:4px 2px calc(4px + env(safe-area-inset-bottom));
+  }
+  .tab{
+    position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;
+    font-size:8.5px;font-weight:800;color:#8b919b;padding:3px 0 2px;min-height:42px;
+  }
+  .tab svg{width:19px;height:19px;display:block}
+  .tab[aria-current="page"]{color:var(--a-dark)}
+  .tab[aria-current="page"] svg{stroke-width:2.1}
+  .tbadge{
+    position:absolute;top:1px;right:calc(50% - 16px);min-width:14px;height:14px;border-radius:999px;
+    background:var(--a);color:#fff;font-size:8px;font-weight:800;display:grid;place-items:center;
+    padding:0 3px;border:1.5px solid var(--paper);line-height:1;
+  }
+  /* ---------- sheet ---------- */
+  #modalRoot{position:fixed;inset:0;z-index:100;display:none}
+  #modalRoot.open{display:block}
+  .backdrop{position:absolute;inset:0;background:rgba(16,13,9,.52);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:fadeIn .18s}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  .sheet{
+    position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:540px;max-height:88vh;max-height:88dvh;
+    overflow-y:auto;overscroll-behavior:contain;background:var(--paper);border-radius:22px 22px 0 0;
+    padding:7px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.26);
+    animation:sheetIn .28s cubic-bezier(.2,.9,.25,1);-webkit-overflow-scrolling:touch;
+  }
+  @keyframes sheetIn{from{transform:translateY(22px);opacity:.55}to{transform:none;opacity:1}}
+  .sheet-grab{width:38px;height:4px;border-radius:99px;background:#d9d2c5;margin:2px auto 8px}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:2px}
+  .sheet-head h2{font-size:16px;margin:0;font-weight:800;letter-spacing:.01em}
+  .sheet-head .sub{font-size:9.5px;color:var(--muted);display:block;margin-top:1px}
+  .xbtn{width:33px;height:33px;border-radius:50%;background:#f1ece2;display:grid;place-items:center;font-size:15px;color:#555;flex:0 0 auto}
+  .sheet-note{font-size:9px;color:var(--muted);margin:10px 2px 0;line-height:1.6}
+  /* game options */
+  .game-opt{
+    display:grid;grid-template-columns:46px minmax(0,1fr) 24px;gap:11px;align-items:center;
+    width:100%;text-align:left;padding:10px 11px;border:1.5px solid var(--line);border-radius:15px;
+    background:#fff;margin-bottom:8px;transition:border-color .15s,background .15s;
+  }
+  .game-opt:active{transform:scale(.99)}
+  .game-opt.active{border-color:var(--a);background:var(--a-soft);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  .gm{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:21px;
+    background:#f7f2e8;border:1px solid rgba(0,0,0,.04);
+  }
+  .gm.pokeca{background:linear-gradient(145deg,#fde9df,#fbe0d2)}
+  .gm.onepiece{background:linear-gradient(145deg,#e4ecf7,#d7e4f5)}
+  .gm.weiss{background:linear-gradient(145deg,#eee4f8,#e4d6f4)}
+  .go-main{min-width:0;overflow:hidden}
+  .go-name{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;line-height:1.2}
+  .go-name .now{font-size:7.5px;font-weight:800;color:#fff;background:var(--a);border-radius:999px;padding:1px 5px;letter-spacing:.04em}
+  .go-full{display:block;font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .go-count{display:block;font-size:9.5px;color:#454b55;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .go-count span{color:var(--muted);font-weight:600}
+  .go-check{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;color:transparent;font-size:11px;font-weight:800}
+  .game-opt.active .go-check{background:var(--a);border-color:var(--a);color:#fff}
+  /* card sheet */
+  .card-top{display:flex;gap:10px;align-items:flex-start}
+  .badge-rs{
+    display:inline-flex;align-items:center;font-size:9px;font-weight:800;border-radius:6px;
+    padding:2px 6px;background:var(--a-soft);color:var(--a-dark);letter-spacing:.02em;white-space:nowrap;
+  }
+  .card-title{font-size:18px;font-weight:800;line-height:1.3;margin:3px 0 1px;letter-spacing:.01em;overflow-wrap:anywhere}
+  .card-sub{font-size:10px;color:var(--muted);line-height:1.5}
+  .card-sub .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:#404752;background:#f4efe5;border-radius:5px;padding:1px 4px}
+  .best-banner{
+    display:flex;align-items:center;gap:10px;margin:10px 0 8px;padding:10px 12px;
+    border:1px solid color-mix(in srgb,var(--a) 22%,#fff);border-radius:14px;
+    background:linear-gradient(135deg,var(--a-soft),#fff 80%);
+  }
+  .best-banner .bb-label{font-size:8.5px;font-weight:800;color:var(--a-dark);letter-spacing:.05em}
+  .best-banner b{display:block;font-size:21px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+  .best-banner .bb-shop{font-size:9px;color:#555c66}
+  .best-banner .bb-side{margin-left:auto;text-align:right;flex:0 0 auto}
+  .best-banner .bb-side small{display:block;font-size:8.5px;color:var(--muted)}
+  .best-banner .bb-side b{font-size:12px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0 12px}
+  .btn{
+    height:42px;border-radius:12px;font-size:11.5px;font-weight:800;display:flex;align-items:center;
+    justify-content:center;gap:6px;background:#fff;border:1px solid var(--line);color:var(--ink);
+    text-decoration:none;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--hero1);border-color:var(--hero1);color:#fff}
+  .btn.faved{background:var(--a-soft);border-color:color-mix(in srgb,var(--a) 35%,#fff);color:var(--a-dark)}
+  .btn.sm{height:36px;font-size:10.5px;border-radius:10px}
+  .detail-h{font-size:11px;font-weight:800;margin:13px 2px 5px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .detail-h small{font-size:8.5px;font-weight:600;color:var(--muted)}
+  .tbl{width:100%;border-collapse:collapse;font-size:10.5px}
+  .tbl th{text-align:left;font-size:8.5px;color:var(--muted);font-weight:700;padding:4px;border-bottom:1px solid var(--line);white-space:nowrap}
+  .tbl td{padding:6px 4px;border-bottom:1px solid #f3eee5;vertical-align:top}
+  .tbl tr:last-child td{border-bottom:0}
+  .tbl td.p{text-align:right;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .tbl td.dt{text-align:right;font-size:8.5px;color:var(--muted);white-space:nowrap}
+  .tbl td.shop{font-weight:700;line-height:1.35}
+  .tbl td.shop em{display:block;font-style:normal;font-size:8px;color:var(--muted);font-weight:600}
+  .dash{color:#b6bbc2;font-weight:600}
+  .psa-box{display:flex;align-items:center;gap:10px;background:#fff8e6;border:1px solid #f0dfb0;border-radius:12px;padding:9px 11px;margin-top:6px}
+  .psa-box b{font-size:16px;font-weight:800;color:#7a5a00}
+  .psa-box span{font-size:9px;color:#7a6a3a;display:block}
+  .src{font-size:8.5px;color:var(--muted);line-height:1.6;margin-top:8px;overflow-wrap:anywhere}
+  .card-note{font-size:10px;line-height:1.65;background:#faf6ee;border:1px solid #f0e8da;border-radius:11px;padding:8px 10px;margin-top:8px;color:#4a5059}
+  /* store sheet */
+  .shop-meta{font-size:10px;line-height:1.7;color:#454b55;margin:7px 0 0}
+  .shop-meta .k{color:var(--muted);display:inline-block;width:34px;font-size:9px}
+  .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .tag{font-size:8.5px;font-weight:700;color:#4b5563;background:#f4efe5;border-radius:999px;padding:2px 7px}
+  .linkrow{display:flex;gap:7px;margin-top:10px}
+  .linkrow .btn{flex:1}
+  /* estimate */
+  .est-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 10px;border-bottom:1px solid #f1ece2}
+  .est-row:last-child{border-bottom:0}
+  .est-name{font-size:11.5px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+  .est-sub{font-size:8.5px;color:var(--muted);margin-top:1px}
+  .est-side{display:flex;align-items:center;gap:8px}
+  .qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;height:30px;background:#fff}
+  .qty button{width:28px;height:28px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#4b5563}
+  .qty span{min-width:24px;text-align:center;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+  .est-line{text-align:right;font-size:9px;color:var(--muted);white-space:nowrap}
+  .est-line b{display:block;font-size:12px;color:var(--ink);font-weight:800}
+  .totals{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;box-shadow:var(--shadow);margin-top:10px}
+  .tot-row{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;padding:3px 0;color:#454b55}
+  .tot-row b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+  .tot-row.big{border-top:1px dashed var(--line);margin-top:5px;padding-top:7px;font-size:12px;font-weight:800;color:var(--ink)}
+  .tot-row.big b{font-size:17px;color:var(--a-dark)}
+  .tot-row .good{color:var(--green);font-weight:800}
+  .shop-tot{display:flex;justify-content:space-between;gap:8px;font-size:10px;padding:4px 0;border-bottom:1px dashed #f0e9dc}
+  .shop-tot:last-child{border-bottom:0}
+  .shop-tot b{font-variant-numeric:tabular-nums}
+  /* moves */
+  .move{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #eee7da}
+  .move:last-child{border-bottom:0}
+  .move .mv{font-size:8.5px;font-weight:800;border-radius:5px;padding:1px 5px;background:#f4efe5;color:#4b5563;white-space:nowrap}
+  .move .mname{font-size:10px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .move .mpct{margin-left:auto;font-size:10.5px;font-weight:800;white-space:nowrap}
+  .up{color:var(--green)} .down{color:var(--bad)}
+  /* toast */
+  #toast{
+    position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,8px);
+    background:#20252e;color:#fff;font-size:10.5px;font-weight:700;padding:8px 14px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200;
+    max-width:calc(100vw - 32px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    box-shadow:0 8px 24px rgba(0,0,0,.22);
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  body.sheet-open{overflow:hidden}
+  /* desktop */
+  @media(min-width:600px){
+    .sheet{bottom:auto;top:50%;transform:translateY(-50%);border-radius:22px;max-height:84vh;animation:popIn .2s ease-out}
+    @keyframes popIn{from{transform:translateY(-50%) scale(.97);opacity:.4}to{transform:translateY(-50%) scale(1);opacity:1}}
+    .hero h1{font-size:23px}
+  }
+  @media(max-width:359px){
+    .brand-title{font-size:14px}
+    .brand-sub{display:none}
+    .gb-head{display:none}
+    .game-btn{padding:5px 8px;min-height:32px}
+    .brand-mark{width:33px;height:33px;font-size:17px}
+    .hero h1{font-size:18.5px}
+    .hero-stat b{font-size:13px}
+    .quick .ql{font-size:8px}
+    .row-main{grid-template-columns:21px minmax(0,1fr) auto;gap:6px;padding:8px 8px}
+    .price b{font-size:12px}
+    .tab{font-size:8px}
+    .tab svg{width:18px;height:18px}
+    .go-areas{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body data-game="pokeca">
+<div class="app">
+  <header class="site-header">
+    <div class="topbar">
+      <button class="brand" data-act="nav" data-view="home" aria-label="ホームへ">
+        <span class="brand-mark" aria-hidden="true">🃏</span>
+        <span class="brand-copy">
+          <span class="brand-title">トレカ買取ナビ</span>
+          <span class="brand-sub">ポケカ・ワンピース・ヴァイス 統合</span>
+        </span>
+      </button>
+      <button class="game-btn" id="gameBtn" data-act="game-sheet" aria-haspopup="dialog" aria-expanded="false" aria-label="トレカを切り替え">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="gb-text">
+          <span class="gb-head">トレカ切り替え</span>
+          <span class="gb-name"><b id="gameBtnLabel">ポケカ</b><span class="caret" aria-hidden="true">▾</span></span>
+        </span>
+      </button>
+    </div>
+    <nav class="areas" id="areas" aria-label="エリアで絞り込む"></nav>
+  </header>
+  <main id="main" role="main"></main>
+  <footer class="site-foot">
+    <p class="disclaimer"><span class="di">※</span><span>価格は各店の公開買取表・相場データをもとにしています。実際の買取額は状態・在庫・枚数上限により変動します</span></p>
+    <p class="foot">トレカ買取ナビ（試作）／2026年11月30日時点で確認できた価格のみ掲載</p>
+  </footer>
+  <nav class="tabbar" id="tabbar" aria-label="メニュー"></nav>
+</div>
+<div id="modalRoot" aria-live="polite"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px;font-size:12px">このページの表示にはJavaScriptが必要です。</p></noscript>
+<script>
+const DATA = {"updated":"2026-11-30","areas":[{"id":"all","label":"すべて"},{"id":"osu","label":"大須"},{"id":"okinawa","label":"沖縄"},{"id":"hokkaido","label":"北海道"},{"id":"net","label":"ネット"}],"games":{"pokeca":{"key":"pokeca","label":"ポケカ","short":"ポケカ","full":"ポケモンカードゲーム","mark":"⚡","tagline":"MEGA新弾・151・旧裏まで","lead":"大須・沖縄・北海道・ネットのポケカ買取価格を、確認日つきで横並びに。","shops":[{"id":"trecacamp_osu","name":"トレカキャンプ 大須店","short":"トレカキャンプ","area":"osu","addr":"名古屋市中区上前津2-1-4 栗田商会上前津第1ビル4F・5F","hours":"10:00-22:00（買取受付 平日13:00-19:00 / 土日祝11:00-18:00）","tel":"052-265-8916","tags":["買取","ポケカ専門","PSA10","100席"],"note":"上前津駅4・5番出口から徒歩10秒。約200㎡・ショーケース90面。買取表は公式X（@Torecacamp_buy）。","url":"https://torecacamp-pokemon.com/pages/osu-shop","chain":null},{"id":"girafull_osu","name":"GIRAFULL名古屋大須店","short":"ジラフル大須","area":"osu","addr":"名古屋市中区大須3-11-29 ハユネ山田1F","hours":"平日12:00-20:00 / 土日祝10:00-20:00","tel":"052-243-2652","tags":["買取","ポケカ買取表"],"note":"ポケカ買取表を毎日X（@GIRAFULL_nagoya）で更新。ハドウシーカーを強化買取。","url":"https://x.com/GIRAFULL_nagoya","chain":null},{"id":"nextpro_osu","name":"NextPro 名古屋大須店","short":"ネクプロ大須","area":"osu","addr":"名古屋市中区大須3-11-19 OAビル5F","hours":"平日12:00-21:00 / 土日祝10:00-21:00","tel":"052-263-8772","tags":["買取","PSA10","オリパ"],"note":"大須3丁目。PSA10・高額オリパに強い。","url":"","chain":null},{"id":"wanliz2","name":"Wonder Liz 大須2号店","short":"ワンリズ大須2号店","area":"osu","addr":"名古屋市中区大須3-19-2","hours":"平日13:00-21:00 / 土日祝11:00-21:00","tel":"052-228-1390","tags":["買取","レトロ","PSA10"],"note":"1号店・2号店とも同額設定。レトロ・旧裏・ひかるポケモンの買取表をXで毎日更新。","url":"https://x.com/wonderliz_2nd","chain":null},{"id":"trepla_osu","name":"トレカプラザ55 大須店","short":"トレプラ大須","area":"osu","addr":"名古屋市中区大須3-30-93 メガタウン1F","hours":"12:00-20:00","tel":"","tags":["買取","年中無休"],"note":"ポケカ・ワンピ・遊戯王など。買取表はX（@tp_osu）。","url":"https://torecaplaza55.com/","chain":null},{"id":"trepla_ameyoko","name":"トレカプラザ55 大須アメ横店","short":"トレプラアメ横","area":"osu","addr":"名古屋市中区大須3-30-86 第1アメ横ビル2F","hours":"10:00-20:00","tel":"052-211-7522","tags":["買取","デュエルスペース130席"],"note":"11月は買取額が上がるサイコロUPキャンペーン（ポケカ対象）。","url":"https://torecaplaza55.com/","chain":null},{"id":"hbst_osu","name":"ホビーステーション 大須万松寺通店","short":"ホビステ万松寺","area":"osu","addr":"名古屋市中区大須3-31-2 マルフジビル1・2F","hours":"平日12:00-21:00 / 土日祝11:00-20:00","tel":"052-228-0322","tags":["買取","年中無休"],"note":"大須万松寺通。ポケカ買取を毎日受付。","url":"https://www.hbst.net/","chain":null},{"id":"bee_osu","name":"Bee本舗名古屋大須店","short":"Bee本舗","area":"osu","addr":"名古屋市中区大須3-11-34","hours":"平日12:00-20:00 / 土日祝11:00-20:00","tel":"052-253-6647","tags":["買取"],"note":"買取受付は閉店1時間前まで。","url":"","chain":null},{"id":"champion_osu","name":"トレカチャンピオン 大須店","short":"トレチャン大須","area":"osu","addr":"名古屋市中区大須3-15-11 赤門サンライフマンション2F","hours":"平日11:00-21:00 / 土日祝10:00-21:00","tel":"052-253-8741","tags":["買取","キズ有保証"],"note":"ADV・PCG世代のキズ有保証買取を実施。公式Xで買取表を更新。","url":"https://x.com/champion_nagoya","chain":null},{"id":"trecalimited","name":"トレカリミテッド","short":"トレカリミテッド","area":"osu","addr":"名古屋市中区大須3-30-93 メガタウン1F","hours":"営業時間は店舗Xで確認","tel":"","tags":["BOX保証買取","PSA10"],"note":"未開封BOX（シュリンク・テープ付き）の保証買取。ポケカ強化買取表をXで更新。","url":"https://x.com/torecalimited","chain":null},{"id":"labo_nagoya","name":"カードラボ 名古屋駅前店","short":"カードラボ名古屋","area":"osu","addr":"名古屋市中村区椿町15-21 明治安田生命名古屋西口ビル1F","hours":"平日12:00-21:00 / 金12:00-22:00 / 土日祝10:00-22:00","tel":"052-433-5138","tags":["買取","全国チェーン"],"note":"名古屋駅西口すぐ。","url":"https://www.c-labo.jp/shop/nagoyaekimae/","chain":null},{"id":"ryusei","name":"竜星の嵐 名古屋店","short":"竜星の嵐","area":"osu","addr":"名古屋市中村区椿町21-5 櫻木ビル3F","hours":"平日12:00-22:00 / 土日祝10:00-22:00","tel":"052-414-5664","tags":["買取","182席"],"note":"名古屋駅徒歩5分。大型大会も開催。","url":"","chain":null},{"id":"jtc_naha","name":"Japan TCG Center 那覇沖映通り店","short":"JTC那覇","area":"okinawa","addr":"那覇市牧志1-19-29 D-nahaビル B1F","hours":"10:00-21:00（買取〜20:00）","tel":"050-1726-7463","tags":["買取","BOOKOFFグループ","64席"],"note":"ジュンク堂那覇店B1F。沖縄最大級のTCG専門店。","url":"https://www.bookoff.co.jp/shop/shop68002.html","chain":null},{"id":"mangasouko_naha","name":"マンガ倉庫 那覇店","short":"マンガ倉庫那覇","area":"okinawa","addr":"那覇市高良3-1-12","hours":"9:00-24:00","tel":"098-891-8181","tags":["買取","大型店"],"note":"令和8年11月のポケカ買取表を公開（隔週更新）。赤嶺駅徒歩4分。","url":"https://mangasouko-okinawa.com/naha/","chain":null},{"id":"cardkingdom_naha","name":"カードキングダム那覇店","short":"カードキングダム那覇","area":"okinawa","addr":"那覇市古島2-29-5 まるみつ末吉ビル2-A","hours":"平日15:00-21:00 / 土日13:00-19:00（月火休）","tel":"098-975-5509","tags":["買取"],"note":"","url":"https://cardkingdom.jp/naha/","chain":null},{"id":"bookoff_yogi","name":"BOOKOFF 那覇与儀店","short":"BOOKOFF那覇与儀","area":"okinawa","addr":"那覇市与儀372-2","hours":"10:00-21:00（不定休）","tel":"098-854-1302","tags":["買取","ポケカ買取表"],"note":"全国トレカマップに11/17確認のポケカ参考買取表。","url":"https://japan-toreca-map.jp/shop/2135/","chain":null},{"id":"wakaba_naha","name":"買取店わかば 那覇コープあっぷるタウン店","short":"わかば那覇","area":"okinawa","addr":"那覇市おもろまち3-3-1 コープあっぷるタウン2F","hours":"10:00-19:00（最終受付18:00）","tel":"098-943-6773","tags":["買取","出張買取","予約不要"],"note":"傷・折れのあるカードも査定。出張買取・無料査定あり。","url":"https://wakaba-shop.jp/shop/okinawa-at-naha/tradingcard/list/pokemon-card/","chain":null},{"id":"stadium_shuri","name":"カードスタジアム首里店","short":"カードスタジアム首里","area":"okinawa","addr":"那覇市首里久場川町2-122-1 首里りうぼう1F","hours":"10:00-21:00","tel":"098-885-0988","tags":["買取","抽選販売"],"note":"","url":"","chain":null},{"id":"first_naha","name":"TCG SHOP FiRST","short":"FiRST","area":"okinawa","addr":"那覇市鏡原町26-26 1F","hours":"平日16:00-22:00 / 土日14:00-21:00（火・隔週水休）","tel":"070-8300-3286","tags":["買取","PSA10"],"note":"PSA10確定オリパ販売中。","url":"https://x.com/first_tcg","chain":null},{"id":"labo_sapporo","name":"カードラボ 札幌店","short":"カードラボ札幌","area":"hokkaido","addr":"札幌市中央区南2条西1-5 丸大ビル4F","hours":"12:00-21:00（買取受付〜20:15）","tel":"011-596-0520","tags":["買取","64席"],"note":"全国トレカマップに11/17確認のポケカ参考買取表（名探偵ピカチュウ 15,000円）。","url":"https://www.c-labo.jp/shop/sapporo/","chain":null},{"id":"fullcomp_sapporo","name":"フルコンプ PLAYERS CENTER 札幌駅前店","short":"フルコンプ札幌","area":"hokkaido","addr":"札幌市中央区北4条西2-1-25 札幌TRビル8F","hours":"平日11:00-21:00 / 土日祝10:00-21:00","tel":"011-208-2652","tags":["買取","200席"],"note":"札幌駅徒歩2分。買取表は店舗X（@fc_sapporo）で公開。","url":"https://inspire-jp.net/fc-sapporo/","chain":null},{"id":"pdg_sapporo","name":"PDG Collector’s Shop 札幌狸小路店","short":"PDG札幌","area":"hokkaido","addr":"札幌市中央区南3条西3-11-2 N・Messeビル3F","hours":"13:00-20:00（買取〜19:00）","tel":"","tags":["PSA10","BOX"],"note":"PSA10・未開封BOXを高価買取。","url":"https://x.com/PDG_sapporo","chain":null},{"id":"surugaya_norbesa","name":"駿河屋 札幌ノルベサ店","short":"駿河屋札幌","area":"hokkaido","addr":"札幌市中央区南3条西5-1-1 ノルベサ1F・3F","hours":"11:00-22:00","tel":"","tags":["買取","販売"],"note":"すすきの駅徒歩3分。1F買取・3F販売。","url":"https://x.com/suruga_norbesa","chain":null},{"id":"amenity_sapporo","name":"アメニティードリーム札幌店","short":"アメニティ札幌","area":"hokkaido","addr":"札幌市中央区南3条西3-11 N・MESSEビルB1","hours":"12:00-21:00","tel":"","tags":["買取","72席"],"note":"すすきの駅1番出口徒歩4分。","url":"https://x.com/amenitysapporo","chain":null},{"id":"ys_sapporo","name":"イエローサブマリン 札幌GAME SHOP","short":"イエサブ札幌","area":"hokkaido","addr":"札幌市中央区南3条西4-12-1 アルシュ4F","hours":"月〜木11:00-21:00 / 金〜日祝10:00-21:00","tel":"","tags":["買取","36席"],"note":"","url":"https://x.com/YS_SAPPORO1","chain":null},{"id":"yuyutei","name":"遊々亭","short":"遊々亭","area":"net","addr":"宅配買取・通販","hours":"24時間受付","tel":"","tags":["買取","販売","買取表"],"note":"ポケカ買取表を毎日更新。カードごとに買取価格を公開。","url":"https://yuyu-tei.jp/buy/poc/","chain":null},{"id":"cardrush","name":"カードラッシュ","short":"カードラッシュ","area":"net","addr":"ネット買取・通販","hours":"24時間受付","tel":"","tags":["買取","販売"],"note":"ポケカ専門通販。買取・販売価格を毎日更新。","url":"https://www.cardrush-poc.jp/","chain":null},{"id":"surugaya","name":"駿河屋","short":"駿河屋","area":"net","addr":"ネット買取・通販（那覇・札幌など実店舗も）","hours":"24時間受付","tel":"","tags":["買取","販売","古物"],"note":"高額カードの買取上限が高い。","url":"https://www.suruga-ya.jp/","chain":null},{"id":"torecolo","name":"CBトレコロ","short":"トレコロ","area":"net","addr":"ネット買取","hours":"24時間受付","tel":"","tags":["買取","高額帯"],"note":"高額帯の買取に強い。151 リザードンex SARに55,000円（11/30）。","url":"https://www.torecolo.jp/","chain":null},{"id":"pricebase","name":"PRICE BASE","short":"PRICE BASE","area":"net","addr":"宅配買取","hours":"24時間受付","tel":"","tags":["買取","1枚から","送料無料"],"note":"ポケカ買取目安表を毎日更新。旧裏・プロモの高額買取が厚い。","url":"https://price-base.com/useful/pokemon-kaitorilist","chain":null},{"id":"hare2","name":"晴れる屋2","short":"晴れる屋2","area":"net","addr":"店頭・宅配買取","hours":"24時間受付","tel":"","tags":["買取"],"note":"高額カードの買取表を毎日更新。","url":"https://www.hare2buy.com/","chain":null},{"id":"kanabell","name":"カーナベル","short":"カーナベル","area":"net","addr":"ネット買取・通販","hours":"24時間受付","tel":"","tags":["買取","販売"],"note":"","url":"https://www.ka-nabell.com/","chain":null},{"id":"moetaku","name":"もえたく！","short":"もえたく！","area":"net","addr":"ネット買取","hours":"24時間受付","tel":"","tags":["買取"],"note":"MC メガリザードンYex MURに390,000円（11/30）。","url":"","chain":null},{"id":"clabo_online","name":"カードラボ オンライン買取","short":"カードラボONLINE","area":"net","addr":"ネット買取","hours":"24時間受付","tel":"","tags":["買取"],"note":"店頭とは別のオンライン買取価格。","url":"https://www.c-labo-kaitori.jp/","chain":null},{"id":"fullcomp_online","name":"フルコンプONLINE","short":"フルコンプONLINE","area":"net","addr":"ネット宅配買取","hours":"24時間受付","tel":"","tags":["買取","買取リスト"],"note":"11/30更新のポケカ買取リスト。M7〜旧裏まで型番別に公開。","url":"https://inspire-jp.net/fc-onlineshop/list-pokemon/","chain":null},{"id":"fullahead","name":"フルアヘッド","short":"フルアヘッド","area":"net","addr":"ネット販売","hours":"24時間","tel":"","tags":["販売"],"note":"ポケカ専門通販。販売価格の比較用。","url":"https://pokemon-card-fullahead.com/","chain":null},{"id":"kaitori_hokusai","name":"買取北斎","short":"買取北斎","area":"net","addr":"ネット買取・BOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"11/30更新のポケカBOX買取。ハドウシーカー 6,600円など。","url":"https://kaitori-hokusai.com/","chain":null},{"id":"trecabank","name":"トレカバンク","short":"トレカバンク","area":"net","addr":"BOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"ハドウシーカーBOX 6,700円（11/30・最高値）。","url":"","chain":null},{"id":"enoking","name":"買取エノキング","short":"エノキング","area":"net","addr":"BOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"30th CELEBRATION BOX 16,000円（11/30）。","url":"","chain":null},{"id":"sommelier","name":"ソムリエ","short":"ソムリエ","area":"net","addr":"BOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"ストームエメラルダBOX 7,000円（11/30・最高値）。","url":"","chain":null},{"id":"trecamafia","name":"トレカマフィア","short":"トレカマフィア","area":"net","addr":"BOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"30th CELEBRATION BOX 16,500円（11/30・最高値）。","url":"","chain":null},{"id":"keitaikuukan","name":"携帯空間","short":"携帯空間","area":"net","addr":"BOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"ポケカ151 BOX 43,500円（11/30・最高値）。","url":"","chain":null},{"id":"homura","name":"買取ホムラ","short":"ホムラ","area":"net","addr":"BOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"未開封BOX買取。インフェルノX 14,000円（11/30）。","url":"https://kaitori-homura.com/","chain":null}],"cards":[{"id":"pk_m7_lucario_mur","name":"メガルカリオZex","num":"114/078","pack":"[M7] ハドウシーカー","rarity":"MUR（メガウルトラレア）","rs":"MUR","tags":["新弾","最高額","MUR"],"offers":[{"shop":"pricebase","price":40000,"d":"11/28"},{"shop":"fullcomp_online","price":30000,"d":"11/30"},{"shop":"trecacamp_osu","price":35000,"d":"11/30"}],"sells":[{"shop":"cardrush","price":52800,"d":"11/30"},{"shop":"trecacamp_osu","price":44800,"d":"11/30"}],"psa10":null,"market":null,"marketSell":null,"note":"発売3日目のMUR。PRICE BASEの買取目安は40,000円、フルコンプONLINEは30,000円。カードラッシュ販売52,800円／トレカキャンプ販売44,800円。","src":"PRICE BASE買取目安（11/28・FOLIVA）／フルコンプONLINE（11/30）／カードラッシュ・トレカキャンプ販売（11/30）／X @Torecacamp_buy（11/30）"},{"id":"pk_m7_lucario_sar","name":"メガルカリオZex","num":"110/078","pack":"[M7] ハドウシーカー","rarity":"SAR（スペシャルアートレア）","rs":"SAR","tags":["新弾","SAR"],"offers":[{"shop":"pricebase","price":7500,"d":"11/28"},{"shop":"fullcomp_online","price":6500,"d":"11/30"},{"shop":"trecacamp_osu","price":8500,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"MURとの買取差は約5倍。","src":"PRICE BASE買取目安（11/28・FOLIVA）／フルコンプONLINE（11/30）／X @Torecacamp_buy（11/30）"},{"id":"pk_m7_absol_sar","name":"メガアブソルZex","num":"108/078","pack":"[M7] ハドウシーカー","rarity":"SAR","rs":"SAR","tags":["新弾","SAR"],"offers":[{"shop":"pricebase","price":3800,"d":"11/28"},{"shop":"fullcomp_online","price":2500,"d":"11/30"},{"shop":"trecacamp_osu","price":3500,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE買取目安（11/28・FOLIVA）／フルコンプONLINE（11/30）／X @Torecacamp_buy（11/30）"},{"id":"pk_m7_garchomp_sar","name":"メガガブリアスZex","num":"111/078","pack":"[M7] ハドウシーカー","rarity":"SAR","rs":"SAR","tags":["新弾","SAR"],"offers":[{"shop":"pricebase","price":3500,"d":"11/28"},{"shop":"fullcomp_online","price":2500,"d":"11/30"},{"shop":"trecacamp_osu","price":3500,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE買取目安（11/28・FOLIVA）／フルコンプONLINE（11/30）／X @Torecacamp_buy（11/30）"},{"id":"pk_m7_koruni_sar","name":"コルニの本気","num":"112/078","pack":"[M7] ハドウシーカー","rarity":"SAR（サポート）","rs":"SAR","tags":["新弾","SAR"],"offers":[{"shop":"pricebase","price":3000,"d":"11/28"},{"shop":"fullcomp_online","price":1800,"d":"11/30"},{"shop":"trecacamp_osu","price":2400,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE買取目安（11/28・FOLIVA）／フルコンプONLINE（11/30）／X @Torecacamp_buy（11/30）"},{"id":"pk_m7_maxie_sar","name":"マキシの熱血","num":"113/078","pack":"[M7] ハドウシーカー","rarity":"SAR（サポート）","rs":"SAR","tags":["新弾","SAR"],"offers":[{"shop":"pricebase","price":2000,"d":"11/28"},{"shop":"fullcomp_online","price":800,"d":"11/30"},{"shop":"trecacamp_osu","price":1700,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"原哲夫さん描き下ろしのサポートSAR。","src":"PRICE BASE買取目安（11/28・FOLIVA）／フルコンプONLINE（11/30）／X @Torecacamp_buy（11/30）"},{"id":"pk_m6_ray_mur","name":"メガレックウザex","num":"113/076","pack":"[M6] ストームエメラルダ","rarity":"MUR（メガウルトラレア）","rs":"MUR","tags":["高額","MUR","PSA"],"offers":[{"shop":"fullcomp_online","price":50000,"d":"11/30"}],"sells":[],"psa10":{"price":199000,"d":"11/30","note":"ポケトラージのPSA10相場"},"market":null,"marketSell":{"price":69800,"d":"11/30"},"note":"PSA10は199,000円（ポケトラージ）。販売相場は69,800円（トレカの地図）。発売初動の販売298,000円から下落。","src":"フルコンプONLINE（11/30）／ポケトラージ（11/30）／トレカの地図（11/30）"},{"id":"pk_m6_ray_sar","name":"メガレックウザex","num":"110/076","pack":"[M6] ストームエメラルダ","rarity":"SAR","rs":"SAR","tags":["高額","SAR","PSA"],"offers":[{"shop":"fullcomp_online","price":18000,"d":"11/30"},{"shop":"trecacamp_osu","price":20000,"d":"11/29"}],"sells":[],"psa10":{"price":54472,"d":"11/30","note":"ポケトラージのPSA10相場"},"market":{"price":17500,"d":"11/30"},"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）／トレカの地図（11/30）／ポケトラージ（11/30）／X @Torecacamp_buy（11/29）"},{"id":"pk_m6_raikou_sar","name":"ライコウex","num":"108/076","pack":"[M6] ストームエメラルダ","rarity":"SAR","rs":"SAR","tags":["SAR"],"offers":[{"shop":"fullcomp_online","price":2500,"d":"11/30"}],"sells":[],"psa10":null,"market":{"price":2900,"d":"11/30"},"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）／トレカの地図（11/30）"},{"id":"pk_30_mew_red","name":"ミュウex（赤）","num":"R/RGB","pack":"[M6a] 30th CELEBRATION","rarity":"No Mark（RGB仕様・赤）","rs":"30th","tags":["超高額","レトロ","30th"],"offers":[{"shop":"fullcomp_online","price":500000,"d":"11/30"},{"shop":"trecacamp_osu","price":450000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"30th CELEBRATIONのRGB仕様。赤は500,000円で買取表に掲載。","src":"フルコンプONLINE買取リスト（11/30）／X @Torecacamp_buy（11/29）"},{"id":"pk_30_mew_blue","name":"ミュウex（青）","num":"B/RGB","pack":"[M6a] 30th CELEBRATION","rarity":"No Mark（RGB仕様・青）","rs":"30th","tags":["超高額","レトロ","30th"],"offers":[{"shop":"fullcomp_online","price":350000,"d":"11/30"},{"shop":"trecacamp_osu","price":350000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE買取リスト（11/30）／X @Torecacamp_buy（11/29）"},{"id":"pk_30_mew_green","name":"ミュウex（緑）","num":"G/RGB","pack":"[M6a] 30th CELEBRATION","rarity":"No Mark（RGB仕様・緑）","rs":"30th","tags":["超高額","レトロ","30th"],"offers":[{"shop":"fullcomp_online","price":350000,"d":"11/30"},{"shop":"trecacamp_osu","price":350000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE買取リスト（11/30）／X @Torecacamp_buy（11/29）"},{"id":"pk_30_zard","name":"リザードン","num":"137/103","pack":"[M6a] 30th CELEBRATION","rarity":"No Mark","rs":"30th","tags":["レトロ","30th"],"offers":[{"shop":"fullcomp_online","price":10000,"d":"11/30"},{"shop":"trecacamp_osu","price":11000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE買取リスト（11/30）／X @Torecacamp_buy（11/29）"},{"id":"pk_30_lugia","name":"ルギア","num":"142/103","pack":"[M6a] 30th CELEBRATION","rarity":"No Mark","rs":"30th","tags":["レトロ","30th"],"offers":[{"shop":"fullcomp_online","price":15000,"d":"11/30"},{"shop":"trecacamp_osu","price":14000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE買取リスト（11/30）／X @Torecacamp_buy（11/29）"},{"id":"pk_30_pika131","name":"ピカチュウex","num":"131/M-P","pack":"[M6a] 30th CELEBRATION","rarity":"FUR","rs":"30th","tags":["レトロ","30th"],"offers":[{"shop":"fullcomp_online","price":23000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE買取リスト（11/30）"},{"id":"pk_30_pika132","name":"ピカチュウex","num":"132/M-P","pack":"[M6a] 30th CELEBRATION","rarity":"FUR","rs":"30th","tags":["レトロ","30th"],"offers":[{"shop":"fullcomp_online","price":18000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE買取リスト（11/30）"},{"id":"pk_30_gengar","name":"ゲンガー","num":"150/103","pack":"[M6a] 30th CELEBRATION","rarity":"No Mark","rs":"30th","tags":["レトロ","30th"],"offers":[{"shop":"fullcomp_online","price":2000,"d":"11/30"},{"shop":"trecacamp_osu","price":2800,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE買取リスト（11/30）／X @Torecacamp_buy（11/29）"},{"id":"pk_mc_zardy_mur","name":"メガリザードンYex","num":"766/742","pack":"[MC] スタートデッキ100 バトルコレクション","rarity":"MUR（メガウルトラレア）","rs":"MUR","tags":["超高額","MUR","PSA"],"offers":[{"shop":"moetaku","price":390000,"d":"11/30"},{"shop":"yuyutei","price":270000,"d":"11/29"},{"shop":"clabo_online","price":250000,"d":"11/25"},{"shop":"surugaya","price":250000,"d":"11/30"}],"sells":[{"shop":"yuyutei","price":598000,"d":"9/24"}],"psa10":{"price":330000,"d":"11/27","note":"トレギャラのPSA10成約"},"market":null,"marketSell":null,"note":"もえたく！が390,000円で最高。駿河屋・カードラボは250,000円（11/25〜30）。PSA10は330,000円（11/27成約）。","src":"カード価格ナビ（11/30）／トレギャラ（11/27）"},{"id":"pk_mc_pika","name":"ピカチュウex","num":"764/742","pack":"[MC] スタートデッキ100 バトルコレクション","rarity":"No Mark","rs":"MC","tags":["高額"],"offers":[{"shop":"fullcomp_online","price":70000,"d":"11/30"}],"sells":[],"psa10":null,"market":{"price":76000,"d":"11/30"},"marketSell":null,"note":"カード価格ナビの最高買取は76,000円（店舗は非表示）。","src":"フルコンプONLINE（11/30）／カード価格ナビ（11/30）"},{"id":"pk_mc_lillie","name":"リーリエのピッピex","num":"765/742","pack":"[MC] スタートデッキ100 バトルコレクション","rarity":"No Mark","rs":"MC","tags":["高額"],"offers":[{"shop":"fullcomp_online","price":20000,"d":"11/30"},{"shop":"trecacamp_osu","price":24000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）／X @Torecacamp_buy（11/29）"},{"id":"pk_m2_zardx_mur","name":"メガリザードンXex","num":"116/080","pack":"[M2] インフェルノX","rarity":"MUR（メガウルトラレア）","rs":"MUR","tags":["超高額","MUR","PSA"],"offers":[{"shop":"cardrush","price":100000,"d":"11/30"},{"shop":"fullcomp_online","price":100000,"d":"11/30"},{"shop":"surugaya","price":60000,"d":"11/30"}],"sells":[{"shop":"cardrush","price":138000,"d":"11/30"}],"psa10":{"price":316000,"d":"11/26","note":"カードラッシュのPSA10相場"},"market":null,"marketSell":null,"note":"カードラッシュ買取100,000円／販売138,000円。駿河屋は素体60,000円、PSA10 200,000円。","src":"カードラッシュ（11/30）／フルコンプONLINE（11/30）／駿河屋（11/30）／ポケカチ（11/26）"},{"id":"pk_m2_zardx_sar","name":"メガリザードンXex","num":"110/080","pack":"[M2] インフェルノX","rarity":"SAR","rs":"SAR","tags":["高額","SAR","PSA"],"offers":[{"shop":"fullcomp_online","price":50000,"d":"11/30"},{"shop":"trecacamp_osu","price":65000,"d":"11/29"}],"sells":[],"psa10":{"price":108000,"d":"11/26","note":"カードラッシュのPSA10相場"},"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）／ポケカチ（11/26）／X @Torecacamp_buy（11/29）"},{"id":"pk_m2a_gengar_sar","name":"メガゲンガーex","num":"240/193","pack":"[M2a] MEGAドリームex","rarity":"SAR","rs":"SAR","tags":["高額","SAR"],"offers":[{"shop":"hare2","price":40000,"d":"11/30"},{"shop":"fullcomp_online","price":25000,"d":"11/30"},{"shop":"trecacamp_osu","price":28000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"晴れる屋2が40,000円（トレカ買取レーダー・11/30）。","src":"トレカ買取レーダー（11/30）／フルコンプONLINE（11/30）／X @Torecacamp_buy（11/29）"},{"id":"pk_m2a_pika_sar","name":"ピカチュウex","num":"234/193","pack":"[M2a] MEGAドリームex","rarity":"SAR","rs":"SAR","tags":["高額","SAR"],"offers":[{"shop":"fullcomp_online","price":13000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_m1l_lillie","name":"リーリエの決心","num":"091/063","pack":"[M1L] メガブレイブ","rarity":"SAR（サポート）","rs":"SAR","tags":["高額","SAR"],"offers":[{"shop":"clabo_online","price":11000,"d":"11/30"}],"sells":[{"shop":"pricebase","price":14000,"d":"11/26"}],"psa10":{"price":50029,"d":"11/25","note":"ColekanaのPSA10"},"market":null,"marketSell":null,"note":"カードラボが11,000円で最高。PSA10は約50,000円。","src":"カード価格ナビ（11/30）／Colekana（11/25）"},{"id":"pk_m1l_lucario_mur","name":"メガルカリオex","num":"092/063","pack":"[M1L] メガブレイブ","rarity":"MUR（メガウルトラレア）","rs":"MUR","tags":["高額","MUR"],"offers":[{"shop":"yuyutei","price":28000,"d":"11/29"},{"shop":"hare2","price":27000,"d":"11/30"},{"shop":"clabo_online","price":26000,"d":"11/30"},{"shop":"pricebase","price":25000,"d":"11/29"},{"shop":"fullcomp_online","price":20000,"d":"11/30"},{"shop":"moetaku","price":19000,"d":"11/29"}],"sells":[{"shop":"fullahead","price":44800,"d":"11/30"}],"psa10":null,"market":null,"marketSell":null,"note":"遊々亭28,000円が最高、カーナベル18,000円との差は10,000円。","src":"カード価格ナビ（11/30）／フルコンプONLINE（11/30）"},{"id":"pk_sv2a_zard","name":"リザードンex","num":"201/165","pack":"[SV2a] ポケモンカード151","rarity":"SAR（スペシャルアートレア）","rs":"SAR","tags":["高額","SAR","PSA"],"offers":[{"shop":"torecolo","price":55000,"d":"11/30"},{"shop":"yuyutei","price":42000,"d":"11/29"},{"shop":"hare2","price":40000,"d":"11/30"},{"shop":"fullcomp_online","price":40000,"d":"11/30"},{"shop":"moetaku","price":36000,"d":"11/30"},{"shop":"clabo_online","price":35000,"d":"11/30"},{"shop":"pricebase","price":35000,"d":"11/29"},{"shop":"kanabell","price":30000,"d":"11/30"}],"sells":[{"shop":"kanabell","price":58000,"d":"11/17"},{"shop":"yuyutei","price":59800,"d":"11/9"},{"shop":"fullahead","price":77800,"d":"8/28"}],"psa10":{"price":96000,"d":"11/26","note":"カードラッシュのPSA10相場。PRICE BASEのPSA10販売は52,000円（11/13）"},"market":null,"marketSell":null,"note":"151の看板カード。トレコロが55,000円で最高（前週比+3,000円）。カードラッシュ買取42,000円／販売54,800円。","src":"カード価格ナビ（11/30）／トレカ買取レーダー（11/30）／ポケカチ（11/26）／トレカの地図（11/30）"},{"id":"pk_sv2a_mew","name":"ミュウex","num":"205/165","pack":"[SV2a] ポケモンカード151","rarity":"SAR","rs":"SAR","tags":["高額","SAR"],"offers":[{"shop":"cardrush","price":25000,"d":"11/30"}],"sells":[],"psa10":null,"market":{"price":28000,"d":"11/30"},"marketSell":{"price":35300,"d":"11/30"},"note":"カード価格ナビの最高買取は28,000円（店舗は非表示）。カードラッシュは25,000円。","src":"トレカの地図（11/30）／カード価格ナビ（11/30）"},{"id":"pk_sv2a_gengar_mb","name":"ゲンガー（マスターボールミラー）","num":"094/165","pack":"[SV2a] ポケモンカード151","rarity":"マスターボールミラー","rs":"MB","tags":["高額","マスボ","PSA"],"offers":[{"shop":"cardrush","price":85000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":108000,"d":"11/30"},"note":"151のマスターボールミラー最高額。カードラッシュ買取85,000円／販売108,000円。","src":"トレカの地図（11/30）／カードラッシュ（11/30）"},{"id":"pk_sv2a_pika_mb","name":"ピカチュウ（マスターボールミラー）","num":"025/165","pack":"[SV2a] ポケモンカード151","rarity":"マスターボールミラー","rs":"MB","tags":["マスボ","高額"],"offers":[{"shop":"cardrush","price":40000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":62800,"d":"11/30"},"note":"","src":"トレカの地図（11/30）／カードラッシュ（11/30）"},{"id":"pk_sv2a_venusaur","name":"フシギバナex","num":"200/165","pack":"[SV2a] ポケモンカード151","rarity":"SAR","rs":"SAR","tags":["SAR"],"offers":[{"shop":"cardrush","price":10000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"トレカの地図（11/30）"},{"id":"pk_sv2a_blastoise","name":"カメックスex","num":"202/165","pack":"[SV2a] ポケモンカード151","rarity":"SAR","rs":"SAR","tags":["SAR"],"offers":[{"shop":"cardrush","price":10000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"トレカの地図（11/30）"},{"id":"pk_sv4a_mew","name":"ミュウex","num":"347/190","pack":"[SV4a] シャイニートレジャーex","rarity":"SAR","rs":"SAR","tags":["高額","SAR","PSA"],"offers":[{"shop":"clabo_online","price":60000,"d":"11/30"},{"shop":"hare2","price":60000,"d":"11/30"},{"shop":"pricebase","price":60000,"d":"11/30"},{"shop":"moetaku","price":55000,"d":"11/30"},{"shop":"yuyutei","price":49000,"d":"11/30"},{"shop":"kanabell","price":45000,"d":"11/30"}],"sells":[{"shop":"kanabell","price":64800,"d":"11/25"},{"shop":"yuyutei","price":69800,"d":"11/23"},{"shop":"fullahead","price":74800,"d":"11/15"}],"psa10":{"price":148000,"d":"11/27","note":"PRICE BASEのPSA10参考価格"},"market":null,"marketSell":null,"note":"3店が60,000円で並ぶ。最安カーナベル45,000円との差は15,000円。","src":"カード価格ナビ（11/30）"},{"id":"pk_sv4a_zard","name":"リザードンex","num":"349/190","pack":"[SV4a] シャイニートレジャーex","rarity":"SAR","rs":"SAR","tags":["高額","SAR"],"offers":[{"shop":"fullcomp_online","price":20000,"d":"11/30"}],"sells":[],"psa10":null,"market":{"price":30000,"d":"11/30"},"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）／トレカ買取レーダー（11/30）"},{"id":"pk_sv8_pika","name":"ピカチュウex","num":"132/106","pack":"[SV8] 超電ブレイカー","rarity":"SAR","rs":"SAR","tags":["高額","SAR","PSA"],"offers":[{"shop":"yuyutei","price":42000,"d":"11/29"},{"shop":"hare2","price":41000,"d":"11/30"},{"shop":"clabo_online","price":40000,"d":"11/30"},{"shop":"pricebase","price":40000,"d":"11/29"},{"shop":"kanabell","price":35000,"d":"11/30"},{"shop":"moetaku","price":36000,"d":"11/29"}],"sells":[{"shop":"fullahead","price":57800,"d":"11/30"},{"shop":"yuyutei","price":59800,"d":"11/30"}],"psa10":{"price":138000,"d":"11/30","note":"PRICE BASEのPSA10参考価格"},"market":null,"marketSell":null,"note":"遊々亭42,000円が最高（29日中24日1位）。8月の80,000円からは−51%。","src":"カード価格ナビ（11/30）"},{"id":"pk_sv8_iron","name":"アイアントex","num":"130/106","pack":"[SV8] 超電ブレイカー","rarity":"SAR","rs":"SAR","tags":["SAR"],"offers":[{"shop":"bookoff_yogi","price":700,"d":"11/17"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"BOOKOFF那覇与儀店の参考買取表（11/17確認）。沖縄の店頭価格。","src":"全国トレカマップ BOOKOFF那覇与儀店（11/17）"},{"id":"pk_sv3_zard","name":"リザードンex","num":"134/108","pack":"[SV3] 黒炎の支配者","rarity":"SAR","rs":"SAR","tags":["高額","SAR"],"offers":[{"shop":"fullcomp_online","price":26000,"d":"11/30"}],"sells":[],"psa10":null,"market":{"price":33000,"d":"11/30"},"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）／トレカ買取レーダー（11/30）"},{"id":"pk_sv10_mewtwo","name":"ロケット団のミュウツーex","num":"125/098","pack":"[SV10] ロケット団の栄光","rarity":"SAR","rs":"SAR","tags":["高額","SAR"],"offers":[{"shop":"torecolo","price":52000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"トレコロが52,000円（前週比+2,000円）。","src":"トレカ買取レーダー（11/30）"},{"id":"pk_s12a_zard_v","name":"リザードンV","num":"211/172","pack":"[s12a] VSTARユニバース","rarity":"SAR","rs":"SAR","tags":["SAR"],"offers":[{"shop":"fullcomp_online","price":4000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_s12a_zard_vstar","name":"リザードンVSTAR","num":"212/172","pack":"[s12a] VSTARユニバース","rarity":"SAR","rs":"SAR","tags":["SAR"],"offers":[{"shop":"fullcomp_online","price":8000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_s9_zard_v","name":"リザードンV","num":"103/100","pack":"[s9] スターバース","rarity":"SR","rs":"SR","tags":["SR"],"offers":[{"shop":"fullcomp_online","price":20000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_s4_pika_vmax","name":"ピカチュウVMAX","num":"114/100","pack":"[S4] 仰天のボルテッカー","rarity":"HR","rs":"HR","tags":["高額"],"offers":[{"shop":"fullcomp_online","price":60000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_s4_pika_v","name":"ピカチュウV","num":"104/100","pack":"[S4] 仰天のボルテッカー","rarity":"SR","rs":"SR","tags":[],"offers":[{"shop":"fullcomp_online","price":15000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_s6a_umbreon_vmax","name":"ブラッキーVMAX","num":"095/069","pack":"[s6a] イーブイヒーローズ","rarity":"HR","rs":"HR","tags":["超高額"],"offers":[{"shop":"fullcomp_online","price":450000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_sgg_gengar_vmax","name":"ゲンガーVMAX","num":"020/019","pack":"[sGG] VSTARユニバース ゴッドレア","rarity":"HR（ゴッドレア）","rs":"HR","tags":["超高額","SA"],"offers":[{"shop":"fullcomp_online","price":230000,"d":"11/30"},{"shop":"wanliz2","price":220000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"フルコンプ230,000円、ワンリズ大須2号店220,000円（SA買取表）。","src":"フルコンプONLINE（11/30）／X @wonderliz_2nd（11/30）"},{"id":"pk_s8a_p_zard","name":"リザードン","num":"001/025","pack":"[s8a-P] 25th プロモカード","rarity":"No Mark（プロモ）","rs":"PR","tags":["高額","レトロ"],"offers":[{"shop":"fullcomp_online","price":40000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_s12_lugia_v","name":"ルギアV","num":"110/098","pack":"[s12] パラダイムトリガー","rarity":"SR","rs":"SR","tags":["高額"],"offers":[{"shop":"fullcomp_online","price":85000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_s11_giratina_v","name":"ギラティナV","num":"111/100","pack":"[s11] ロストアビス","rarity":"SR","rs":"SR","tags":["超高額"],"offers":[{"shop":"fullcomp_online","price":150000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_s6a_leafeon_vmax","name":"リーフィアVMAX","num":"089/069","pack":"[s6a] イーブイヒーローズ","rarity":"HR","rs":"HR","tags":["高額"],"offers":[{"shop":"fullcomp_online","price":45000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"フルコンプONLINE（11/30）"},{"id":"pk_base_zard","name":"リザードン（かえんリザードン）","num":"004/102","pack":"[旧裏] 拡張パック第1弾","rarity":"ホロ","rs":"旧裏","tags":["超高額","レトロ"],"offers":[{"shop":"wanliz2","price":2500000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"ワンリズ大須「かえんリザードン 250万円」（極美品）。微細な傷・センタリングで大幅減額。","src":"X @wonderliz_tcg（11/30）"},{"id":"pk_neo_light_zard","name":"ひかるリザードン","num":"—","pack":"[旧裏] ネオ4「闇、そして光へ…」","rarity":"ひかるポケモン","rs":"旧裏","tags":["超高額","レトロ"],"offers":[{"shop":"wanliz2","price":10000000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"ワンリズ大須「ひかるリザードン 1,000万円」。高額のため事前連絡が推奨。","src":"X @wonderliz_tcg（11/30）"},{"id":"pk_pcg_zard_delta","name":"リザードン☆δ-デルタ種（1ED）","num":"052/068","pack":"[PCG] リザードン☆δ","rarity":"☆（1ED）","rs":"旧裏","tags":["超高額","レトロ"],"offers":[{"shop":"pricebase","price":15000000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"PRICE BASE 買取目安表の最高額。1ED（初版）。","src":"PRICE BASE ポケカ買取目安表（11/30）"},{"id":"pk_adv_deoxys","name":"裂空のデオキシス","num":"—","pack":"[ADV] 裂空のデオキシス","rarity":"3D","rs":"旧裏","tags":["レトロ","高額"],"offers":[{"shop":"champion_osu","price":30000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"トレカチャンピオン大須のキズ有保証買取（11/30）。","src":"X @champion_nagoya（11/30）"},{"id":"pk_adv_zard_delta","name":"リザードンδ","num":"—","pack":"[ADV/PCG] リザードンδ","rarity":"δ","rs":"旧裏","tags":["レトロ"],"offers":[{"shop":"champion_osu","price":8000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"トレカチャンピオン大須のキズ有保証買取（11/30）。","src":"X @champion_nagoya（11/30）"},{"id":"pk_jp_detective_pika","name":"名探偵ピカチュウ","num":"098/SV-P","pack":"[SV-P] プロモカード","rarity":"プロモ","rs":"PR","tags":["レトロ"],"offers":[{"shop":"labo_sapporo","price":15000,"d":"11/17"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"カードラボ札幌店の参考買取表（11/17確認）。北海道の店頭価格。","src":"全国トレカマップ カードラボ札幌店（11/17）"}],"boxes":[{"id":"m7","name":"ハドウシーカー","code":"M7","release":"2026.11.27","msrp":6000,"offers":[{"shop":"trecabank","price":6700,"d":"11/30"},{"shop":"kaitori_hokusai","price":6600,"d":"11/30"}],"market":{"price":6750,"d":"11/30"},"note":"発売3日目。シュリンクあり最高6,700円（トレカバンク）。"},{"id":"m6a","name":"30th CELEBRATION","code":"M6a","release":"2026.9.16","msrp":7200,"offers":[{"shop":"trecamafia","price":16500,"d":"11/30"},{"shop":"enoking","price":16000,"d":"11/30"},{"shop":"kaitori_hokusai","price":15300,"d":"11/30"},{"shop":"homura","price":14800,"d":"11/30"}],"market":{"price":14625,"d":"11/30"},"note":"30日前の24,000円から−31%。"},{"id":"m6","name":"ストームエメラルダ","code":"M6","release":"2026.7.31","msrp":6000,"offers":[{"shop":"sommelier","price":7000,"d":"11/30"},{"shop":"kaitori_hokusai","price":5800,"d":"11/30"}],"market":{"price":6125,"d":"11/30"},"note":"発売初動の22,900円から約6割下落。"},{"id":"sv2a","name":"ポケモンカード151","code":"SV2a","release":"2023.6.16","msrp":null,"offers":[{"shop":"keitaikuukan","price":43500,"d":"11/30"},{"shop":"enoking","price":43000,"d":"11/30"}],"note":"25店比較の最高値43,500円（11/30）。"},{"id":"m2","name":"インフェルノX","code":"M2","release":"2025.9.26","msrp":5400,"offers":[{"shop":"homura","price":14000,"d":"11/30"}],"note":"定価5,400円に対して+159%。"},{"id":"m2a","name":"MEGAドリームex","code":"M2a","release":"","msrp":5500,"offers":[{"shop":"kaitori_hokusai","price":10000,"d":"11/30"}],"note":""},{"id":"sv6","name":"変幻の仮面","code":"SV6","release":"2024.6.7","msrp":null,"offers":[{"shop":"kaitori_hokusai","price":10500,"d":"11/30"}],"note":""},{"id":"sv5k","name":"ワイルドフォース","code":"SV5K","release":"2024.1.26","msrp":null,"offers":[{"shop":"kaitori_hokusai","price":10500,"d":"11/30"}],"note":""}],"notices":[{"shop":"trecacamp_osu","area":"osu","title":"ハドウシーカー買取：メガルカリオZex MUR 35,000円／SAR 8,500円、メガアブソルZex SAR 3,500円","d":"11/30"},{"shop":"trecacamp_osu","area":"osu","title":"11/27より「ハドウシーカー」新弾限定スピード査定を実施（対象カードのみ優先査定）","d":"11/26"},{"shop":"girafull_osu","area":"osu","title":"ポケカ買取表を毎日更新。ハドウシーカーを強化買取","d":"11/30"},{"shop":"wanliz2","area":"osu","title":"レトロ・旧裏を強化：ひかるリザードン1,000万円／かえんリザードン250万円","d":"11/30"},{"shop":"champion_osu","area":"osu","title":"ADV・PCGのキズ有保証買取：3D 裂空のデオキシス30,000円／リザードンδ8,000円","d":"11/30"},{"shop":"trepla_ameyoko","area":"osu","title":"12/5〜6 サイコロUPキャンペーン（ポケカ対象）","d":"11/30"},{"shop":"nextpro_osu","area":"osu","title":"PSA10・高額オリパを強化中","d":"11/30"},{"shop":"bookoff_yogi","area":"okinawa","title":"ポケカ参考買取表を11/17確認（アイアントex SAR 700円）","d":"11/17"},{"shop":"labo_sapporo","area":"hokkaido","title":"ポケカ参考買取表を11/17確認（名探偵ピカチュウ 098/SV-P 15,000円）","d":"11/17"},{"shop":"yuyutei","area":"net","title":"ポケカ買取表を毎日更新（11/30）","d":"11/30"},{"shop":"fullcomp_online","area":"net","title":"ポケカ買取リストを11/30更新（M7〜旧レアまで型番別）","d":"11/30"},{"shop":"pricebase","area":"net","title":"リザードン☆δ-デルタ種(1ED) 15,000,000円など高額買取を更新","d":"11/30"}],"sets":[{"code":"M7","name":"ハドウシーカー","release":"2026.11.27","match":"M7","note":"最新弾"},{"code":"M6a","name":"30th CELEBRATION","release":"2026.9.16","match":"M6a","note":""},{"code":"M6","name":"ストームエメラルダ","release":"2026.7.31","match":"M6","note":""},{"code":"M2","name":"インフェルノX","release":"2025.9.26","match":"M2","note":""},{"code":"SV2a","name":"ポケモンカード151","release":"2023.6.16","match":"SV2a","note":""}],"moves":[]},"onepiece":{"key":"onepiece","label":"ワンピース","short":"ワンピ","full":"ONE PIECEカードゲーム","mark":"🏴‍☠️","tagline":"OP-18 神の支配ほか","lead":"大須・沖縄・北海道・ネットのワンピースカード買取価格を比較。","shops":[{"id":"wanliz2","name":"Wonder Liz 大須2号店","short":"ワンリズ2号店","area":"osu","addr":"名古屋市中区大須3-19-2","hours":"平日13:00-21:00 / 土日祝11:00-21:00","tel":"052-228-1390","tags":["買取","コミパラ強化","BOX"],"note":"赤門通り沿い。コミパラ・SPの買取表を公式Xで毎日更新。","url":"https://wonderliz.theshop.jp/","chain":null},{"id":"girafull_osu","name":"GIRAFULL名古屋大須店","short":"ジラフル大須","area":"osu","addr":"名古屋市中区大須3-11-29 ハユネ山田1F","hours":"平日12:00-20:00 / 土日祝10:00-20:00","tel":"052-243-2652","tags":["買取","OP18強化"],"note":"旧フルコンプ大須店。OP18「神の支配」高価買取表を更新中。","url":"","chain":null},{"id":"nextpro_osu","name":"NextPro 名古屋大須店","short":"ネクプロ大須","area":"osu","addr":"名古屋市中区大須3-11-19 OAビル5F","hours":"平日12:00-21:00 / 土日祝10:00-21:00","tel":"052-263-8772","tags":["買取"],"note":"11/30はワンピースの買取をOP18のみ受付（店舗X）。","url":"","chain":null},{"id":"trepla_ameyoko","name":"トレカプラザ55 大須アメ横店","short":"トレプラアメ横","area":"osu","addr":"名古屋市中区大須3-30-86 第1アメ横ビル2F","hours":"10:00-20:00","tel":"052-211-7522","tags":["買取","デュエルスペース130席"],"note":"12/5〜6 サイコロUPキャンペーン（ポケカ・ワンピ対象）。","url":"https://torecaplaza55.com/","chain":null},{"id":"trepla_osu","name":"トレカプラザ55 大須店","short":"トレプラ大須","area":"osu","addr":"名古屋市中区大須3-30-93 メガタウン1F","hours":"12:00-20:00（買取12:00-19:00）","tel":"","tags":["買取","年中無休"],"note":"ワンピース買取表を公式X（@tp_osu）で更新。","url":"https://torecaplaza55.com/","chain":null},{"id":"trecalimited","name":"トレカリミテッド","short":"トレカリミテッド","area":"osu","addr":"名古屋市中区大須3-30-93 メガタウン1F","hours":"営業時間は店舗Xで確認","tel":"","tags":["BOX保証買取","PSA10"],"note":"ワンピース未開封BOX（テープ付き）の保証買取を実施。","url":"","chain":null},{"id":"bee_osu","name":"Bee本舗名古屋大須店","short":"Bee本舗","area":"osu","addr":"名古屋市中区大須3-11-34","hours":"平日12:00-20:00 / 土日祝11:00-20:00","tel":"052-253-6647","tags":["買取"],"note":"買取受付は閉店1時間前まで。","url":"","chain":null},{"id":"hbst_bansyoji","name":"ホビーステーション 大須万松寺通店","short":"ホビステ万松寺","area":"osu","addr":"名古屋市中区大須3-31-2 マルフジビル1・2F","hours":"平日12:00-21:00 / 土日祝11:00-20:00","tel":"052-228-0322","tags":["買取","年中無休"],"note":"ワンピース買取速報を公式Xで更新。","url":"https://www.hbst.net/","chain":null},{"id":"raion","name":"カードショップらいおん","short":"らいおん","area":"osu","addr":"名古屋市中区上前津2-4-6 伊正ビル2F21","hours":"平日15:00-21:00 / 土日13:00-21:00（月火休）","tel":"070-1650-2121","tags":["買取","最低保証"],"note":"コミパラ買取強化。状態A〜Dの4段階査定＋最低保証あり。","url":"https://x.com/raion_card","chain":null},{"id":"playze_osu","name":"プレイズ 大須店","short":"プレイズ大須","area":"osu","addr":"名古屋市中区大須4-11-5 Z’sビル2F","hours":"平日12:00-21:00 / 土日祝10:00-21:00（買取〜20:00）","tel":"052-212-9181","tags":["買取","お宝創庫"],"note":"上前津駅10番出口から徒歩3分。","url":"https://playze.jp/pages/playze_osu","chain":null},{"id":"fullahead_osu","name":"フルアヘッド大須2号店","short":"フルアヘッド大須","area":"osu","addr":"名古屋市中区大須3-10-19 ヒルズ大須7F","hours":"平日12:00-21:00 / 土日祝11:00-20:00","tel":"","tags":["買取","販売"],"note":"通販（フルアヘッド）の店頭店舗。","url":"https://fullahead-onepiece-cardgame.com/","chain":null},{"id":"ryusei_nagoya","name":"竜星の嵐 名古屋店","short":"竜星の嵐","area":"osu","addr":"名古屋市中村区椿町21-5 櫻木ビル3F","hours":"平日12:00-22:00 / 土日祝10:00-22:00","tel":"052-414-5664","tags":["買取","182席"],"note":"名古屋駅徒歩5分。大型大会も開催。","url":"","chain":null},{"id":"labo_nagoya","name":"カードラボ 名古屋駅前店","short":"カードラボ名古屋","area":"osu","addr":"名古屋市中村区椿町15-21 明治安田生命名古屋西口ビル1F","hours":"平日12:00-21:00 / 金12:00-22:00 / 土日祝10:00-22:00","tel":"052-433-5138","tags":["買取"],"note":"名古屋駅西口すぐ。","url":"https://www.c-labo.jp/shop/nagoyaekimae/","chain":null},{"id":"champion_osu","name":"トレカチャンピオン 大須店","short":"トレチャン大須","area":"osu","addr":"名古屋市中区大須3-15-11 赤門サンライフマンション2F","hours":"平日11:00-21:00 / 土日祝10:00-21:00","tel":"052-253-8741","tags":["買取"],"note":"公式Xのフォロワー限定セールあり。","url":"","chain":null},{"id":"tcg193_osu","name":"トレーディングカードショップ193 大須店","short":"193大須","area":"osu","addr":"名古屋市中区大須3-26-21","hours":"月〜木12:00-21:00 / 金〜日祝10:00-20:00","tel":"052-242-0193","tags":["買取"],"note":"","url":"","chain":null},{"id":"jtc_naha","name":"Japan TCG Center 那覇沖映通り店","short":"JTC那覇","area":"okinawa","addr":"那覇市牧志1-19-29 D-nahaビル B1F","hours":"10:00-21:00（買取・タブレット検索〜20:00）","tel":"050-1726-7463","tags":["買取","BOOKOFFグループ","64席"],"note":"ジュンク堂那覇店B1F。沖縄最大級のTCG専門店。","url":"https://www.bookoff.co.jp/shop/shop68002.html","chain":null},{"id":"cardkingdom_naha","name":"カードキングダム那覇店","short":"カードキングダム那覇","area":"okinawa","addr":"那覇市古島2-29-5 まるみつ末吉ビル2-A","hours":"平日15:00-21:00 / 土日13:00-19:00（月火休）","tel":"098-975-5509","tags":["買取"],"note":"","url":"https://cardkingdom.jp/naha/","chain":null},{"id":"mangasouko_naha","name":"マンガ倉庫 那覇店","short":"マンガ倉庫那覇","area":"okinawa","addr":"那覇市高良3-1-12","hours":"9:00-24:00（別館〜21:00）","tel":"098-891-8181","tags":["買取","大型店"],"note":"トレカ買取リストを公開。赤嶺駅徒歩4分。","url":"https://mangasouko-okinawa.com/naha/","chain":null},{"id":"stadium_shuri","name":"カードスタジアム首里店","short":"カードスタジアム首里","area":"okinawa","addr":"那覇市首里久場川町2-122-1 首里りうぼう1F","hours":"10:00-21:00","tel":"098-885-0988","tags":["買取","抽選販売"],"note":"OP-18再販分（12/4販売）の購入抽選を受付中。","url":"","chain":null},{"id":"first_naha","name":"TCG SHOP FiRST","short":"FiRST","area":"okinawa","addr":"那覇市鏡原町26-26 1F","hours":"平日16:00-22:00 / 土日14:00-21:00（火・隔週水休）","tel":"070-8300-3286","tags":["買取","PSA10"],"note":"PSA10確定オリパ販売中。OP18買取表を更新。","url":"https://x.com/first_tcg","chain":null},{"id":"labo_sapporo","name":"カードラボ 札幌店","short":"カードラボ札幌","area":"hokkaido","addr":"札幌市中央区南2条西1-5 丸大ビル4F","hours":"12:00-21:00（買取〜20:15）","tel":"011-596-0520","tags":["買取","64席"],"note":"大通駅地下通路35番出口から徒歩3分。ワンピ買取ピックアップを更新。","url":"https://www.c-labo.jp/shop/sapporo/","chain":null},{"id":"fullcomp_sapporo","name":"フルコンプ PLAYERS CENTER 札幌駅前店","short":"フルコンプ札幌","area":"hokkaido","addr":"札幌市中央区北4条西2-1-25 札幌TRビル8F","hours":"11:00-21:00","tel":"011-208-2652","tags":["買取","200席"],"note":"買取表は店舗公式Xで公開。","url":"https://inspire-jp.net/fc-sapporo/","chain":null},{"id":"pdg_sapporo","name":"PDG Collector’s Shop 札幌狸小路店","short":"PDG札幌","area":"hokkaido","addr":"札幌市中央区南3条西3-11-2 N・Messeビル3F","hours":"13:00-20:00（買取〜19:00）","tel":"","tags":["PSA10","BOX"],"note":"PSA10・未開封BOXを超高価買取中（店舗X）。2026/8/18オープン。","url":"https://x.com/PDG_sapporo","chain":null},{"id":"yuyutei","name":"遊々亭","short":"遊々亭","area":"net","addr":"ネット買取・通販","hours":"24時間受付（買取）","tel":"","tags":["買取","販売","高額"],"note":"高額カードの買取上限が高い。買取表はカードごとに公開。","url":"https://yuyu-tei.jp/buy/opc/","chain":null},{"id":"cardrush","name":"カードラッシュ","short":"カードラッシュ","area":"net","addr":"ネット買取・通販","hours":"24時間受付（買取）","tel":"","tags":["買取","販売"],"note":"ワンピース専門通販。買取・販売価格を毎日更新。","url":"https://www.cardrush-op.jp/","chain":null},{"id":"surugaya","name":"駿河屋","short":"駿河屋","area":"net","addr":"ネット買取・通販（那覇店など実店舗も）","hours":"24時間受付","tel":"","tags":["買取","販売","古物"],"note":"高額カードの買取上限が高い。","url":"https://www.suruga-ya.jp/","chain":null},{"id":"cbtorecolo","name":"CBトレコロ","short":"CBトレコロ","area":"net","addr":"ネット買取","hours":"24時間受付","tel":"","tags":["買取"],"note":"高額帯の買取に強い。","url":"https://www.torecolo.jp/","chain":null},{"id":"cardlabo_net","name":"カードラボ オンライン買取","short":"カードラボONLINE","area":"net","addr":"ネット買取","hours":"24時間受付","tel":"","tags":["買取"],"note":"店頭とは別のオンライン買取価格。","url":"https://www.c-labo-kaitori.jp/","chain":null},{"id":"fullahead","name":"フルアヘッド","short":"フルアヘッド","area":"net","addr":"ネット販売（大須2号店も）","hours":"24時間","tel":"","tags":["販売"],"note":"ワンピース専門通販。販売価格の比較用。","url":"https://fullahead-onepiece-cardgame.com/","chain":null},{"id":"toretoku","name":"トレトク","short":"トレトク","area":"net","addr":"宅配買取","hours":"24時間受付","tel":"","tags":["買取","宅配"],"note":"型番別の買取価格表を公開。","url":"https://kaitori-toretoku.jp/buypricelist/onepiece","chain":null},{"id":"pokeup","name":"PokeUP","short":"PokeUP","area":"net","addr":"ネットBOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"未開封BOXの買取価格を毎日更新。","url":"https://x.com/PokeUP87","chain":null},{"id":"otachu","name":"おたチュウ","short":"おたチュウ","area":"net","addr":"ネットBOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"未開封BOX買取。","url":"","chain":null},{"id":"rudenya","name":"買取ルデヤ","short":"ルデヤ","area":"net","addr":"ネットBOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"未開封BOX買取。","url":"","chain":null},{"id":"homura","name":"買取ホムラ","short":"ホムラ","area":"net","addr":"ネットBOX買取","hours":"24時間受付","tel":"","tags":["BOX買取"],"note":"BOX買取価格の推移を公開。","url":"https://kaitori-homura.com/","chain":null}],"cards":[{"id":"op13_118","name":"モンキー・D・ルフィ","num":"OP13-118","pack":"[OP13]受け継がれる意志","rarity":"レッドスーパーパラレル（SEC・p3）","rs":"SEC","tags":["高額","PSA候補"],"offers":[{"shop":"surugaya","price":1800000,"d":"8/20"},{"shop":"wanliz2","price":1800000,"d":"11/29"},{"shop":"cbtorecolo","price":900000,"d":"9/28"},{"shop":"yuyutei","price":900000,"d":"11/29"}],"sells":[{"shop":"yuyutei","price":1280000,"d":"9/25"},{"shop":"fullahead","price":2180000,"d":"9/25"}],"psa10":null,"market":null,"marketSell":null,"note":"ワンリズ表記は「レッドコミパラ ルフィ」1,800,0000円（桁の誤記とみて1,800,000円で掲載）。駿河屋の同額は8/20時点の記録。","src":"カード価格ナビ（11/30）／X @wonderliz_2nd（11/29）"},{"id":"op05_119_gold","name":"モンキー・D・ルフィ","num":"OP05-119","pack":"[OP11]神速の拳","rarity":"スペシャルカード（金パラレル）","rs":"SP","tags":["高額","SP"],"offers":[{"shop":"cardrush","price":1100000,"d":"11/30"},{"shop":"yuyutei","price":900000,"d":"11/29"},{"shop":"cbtorecolo","price":500000,"d":"9/26"}],"sells":[{"shop":"yuyutei","price":1280000,"d":"9/25"},{"shop":"cardrush","price":1480000,"d":"11/30"},{"shop":"fullahead","price":1580000,"d":"9/25"}],"psa10":null,"market":null,"marketSell":null,"note":"金パラレル。カードラッシュが11/30に1,100,000円へ買取アップ。","src":"altema（カードラッシュ・11/30）／カード価格ナビ（11/30）"},{"id":"eb04_061","name":"モンキー・D・ルフィ","num":"EB04-061","pack":"[OP17]世界最強の戦士","rarity":"海賊団スーパーパラレル（SEC）","rs":"SEC","tags":["高額","SP"],"offers":[{"shop":"wanliz2","price":1100000,"d":"11/29"},{"shop":"cardrush","price":1000000,"d":"11/30"},{"shop":"surugaya","price":750000,"d":"11/18"},{"shop":"yuyutei","price":750000,"d":"11/30"},{"shop":"cbtorecolo","price":700000,"d":"10/1"}],"sells":[{"shop":"yuyutei","price":1280000,"d":"9/25"},{"shop":"cardrush","price":1580000,"d":"11/30"},{"shop":"fullahead","price":1780000,"d":"9/25"}],"psa10":{"price":1600000,"d":"11/26"},"market":null,"marketSell":null,"note":"OP17の看板カード。ワンリズが大須で最高値1,100,000円。","src":"X @wonderliz_2nd（11/29）／altema（11/30）／カード価格ナビ（11/30）"},{"id":"st01_012","name":"モンキー・D・ルフィ","num":"ST01-012","pack":"[OP05]新時代の主役","rarity":"SR（パラレル サイン入り）","rs":"SR","tags":["高額","SP"],"offers":[{"shop":"wanliz2","price":650000,"d":"11/29"},{"shop":"cardrush","price":600000,"d":"11/30"},{"shop":"cardlabo_net","price":600000,"d":"8/30"},{"shop":"yuyutei","price":400000,"d":"11/29"},{"shop":"cbtorecolo","price":400000,"d":"8/27"}],"sells":[{"shop":"yuyutei","price":798000,"d":"9/25"},{"shop":"cardrush","price":798000,"d":"11/30"},{"shop":"fullahead","price":798000,"d":"9/19"}],"psa10":null,"market":null,"marketSell":null,"note":"サイン入りパラレル。カードラボは8/30時点。","src":"X @wonderliz_2nd（11/29）／altema（11/30）／カード価格ナビ（11/30）"},{"id":"op05_119_nika","name":"モンキー・D・ルフィ（ニカルフィ）","num":"OP05-119","pack":"[OP05]新時代の主役","rarity":"コミパラ","rs":"コミパラ","tags":["高額","コミパラ"],"offers":[{"shop":"wanliz2","price":650000,"d":"11/29"},{"shop":"cardrush","price":550000,"d":"11/30"}],"sells":[{"shop":"cardrush","price":798000,"d":"11/30"}],"psa10":{"price":990000,"d":"11/26"},"market":null,"marketSell":null,"note":"同番号でも金SPとは別カード。ワンリズの投稿は650,0000円表記（桁の誤記とみて650,000円で掲載）。","src":"X @wonderliz_2nd（11/29）／altema（11/30）"},{"id":"eb02_061","name":"モンキー・D・ルフィ","num":"EB02-061","pack":"[EB02]Anime 25th collection","rarity":"コミパラ","rs":"コミパラ","tags":["高額","コミパラ"],"offers":[{"shop":"cardrush","price":500000,"d":"11/30"}],"sells":[{"shop":"cardrush","price":598000,"d":"11/30"}],"psa10":{"price":720000,"d":"11/26"},"market":null,"marketSell":null,"note":"アニメ25周年コミパラ。","src":"altema（11/30）"},{"id":"op13_119","name":"ポートガス・D・エース","num":"OP13-119","pack":"[OP13]受け継がれる意志","rarity":"レッドスーパーパラレル（SEC・p3）","rs":"SEC","tags":["高額"],"offers":[{"shop":"surugaya","price":550000,"d":"8/20"},{"shop":"yuyutei","price":380000,"d":"11/29"},{"shop":"cbtorecolo","price":300000,"d":"9/28"}],"sells":[{"shop":"yuyutei","price":498000,"d":"9/25"},{"shop":"fullahead","price":798000,"d":"9/25"}],"psa10":null,"market":null,"marketSell":null,"note":"駿河屋は8/20時点。","src":"カード価格ナビ（11/30）"},{"id":"op09_118","name":"ゴール・D・ロジャー","num":"OP09-118","pack":"[OP09]新たなる皇帝","rarity":"スーパーパラレル（SEC）","rs":"SEC","tags":["高額"],"offers":[{"shop":"wanliz2","price":600000,"d":"11/29"},{"shop":"surugaya","price":500000,"d":"9/10"},{"shop":"yuyutei","price":380000,"d":"11/29"},{"shop":"cbtorecolo","price":300000,"d":"9/27"}],"sells":[{"shop":"yuyutei","price":498000,"d":"9/25"},{"shop":"cardrush","price":648000,"d":"10/14"},{"shop":"fullahead","price":748000,"d":"9/25"}],"psa10":null,"market":null,"marketSell":null,"note":"ワンリズの買取が大須で最高値。投稿は600,0000円表記（桁の誤記とみて600,000円で掲載）。","src":"X @wonderliz_2nd（11/29）／カード価格ナビ（11/30）"},{"id":"op17_118","name":"ロックス・D・ジーベック","num":"OP17-118","pack":"[OP17]世界最強の戦士","rarity":"海賊団スーパーパラレル（SEC）","rs":"SEC","tags":["高額"],"offers":[{"shop":"wanliz2","price":420000,"d":"11/29"},{"shop":"cardrush","price":400000,"d":"11/30"},{"shop":"yuyutei","price":280000,"d":"11/30"}],"sells":[{"shop":"cardrush","price":548000,"d":"11/30"},{"shop":"yuyutei","price":498000,"d":"9/25"}],"psa10":null,"market":null,"marketSell":null,"note":"","src":"altema（11/30）／カード価格ナビ（11/30）"},{"id":"op18_065","name":"軍子宮","num":"OP18-065","pack":"[OP18]神の支配","rarity":"神の騎士団スーパーパラレル（SR）","rs":"SR","tags":["新弾","高額"],"offers":[{"shop":"girafull_osu","price":300000,"d":"11/23"},{"shop":"wanliz2","price":250000,"d":"11/29"},{"shop":"nextpro_osu","price":110000,"d":"11/30"}],"sells":[],"psa10":null,"market":{"price":213799,"d":"11/30"},"marketSell":{"price":327000,"d":"11/29"},"note":"NextPro表記は「軍子宮 SP」、GIRAFULLは「[SR★][銀]」。同一カードとして比較。市況最安はスニダン等の出品（11/29）。","src":"X @GIRAFULL_nagoya（11/23）／@wonderliz_2nd（11/29）／@NextPro0001（11/30）／Colekana相場"},{"id":"op18_031","name":"ニコ・ロビン","num":"OP18-031","pack":"[OP18]神の支配","rarity":"スーパーパラレル（コミパラ）","rs":"SR","tags":["新弾","高額"],"offers":[{"shop":"cardrush","price":90000,"d":"11/21"},{"shop":"wanliz2","price":75000,"d":"11/29"},{"shop":"girafull_osu","price":70000,"d":"11/23"},{"shop":"trepla_ameyoko","price":62000,"d":"11/29"},{"shop":"yuyutei","price":45000,"d":"11/21"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":64800,"d":"11/29"},"note":"ホビステ大須の200円は通常SRとみられるため除外。","src":"トレカジャパン（11/21）／X @wonderliz_2nd・@tp_evolution（11/29）"},{"id":"op18_119_aman","name":"シャムロック聖（天野喜孝）","num":"OP18-119","pack":"[OP18]神の支配","rarity":"描き下ろしパラレル（SEC）","rs":"SEC","tags":["新弾"],"offers":[{"shop":"girafull_osu","price":70000,"d":"11/23"},{"shop":"wanliz2","price":70000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":69800,"d":"11/29"},"note":"GIRAFULL「[SEC★][フルアート]」、ワンリズ「天野箔押し」。市況最安はスニダン等の出品（11/29）。","src":"X @GIRAFULL_nagoya（11/23）／@wonderliz_2nd（11/29）"},{"id":"op18_119_sec","name":"シャムロック聖","num":"OP18-119","pack":"[OP18]神の支配","rarity":"シークレットレア（通常）","rs":"SEC","tags":["新弾"],"offers":[{"shop":"nextpro_osu","price":1800,"d":"11/30"},{"shop":"trepla_ameyoko","price":1800,"d":"11/26"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"ホビステ大須も1,800円（11/25）。","src":"X @NextPro0001（11/30）／@tp_evolution（11/26）"},{"id":"op18_060","name":"軍子宮","num":"OP18-060","pack":"[OP18]神の支配","rarity":"スーパーリーダーパラレル（L）","rs":"L","tags":["新弾"],"offers":[{"shop":"wanliz2","price":50000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"リーダーカード。","src":"X @wonderliz_2nd（11/29）"},{"id":"op18_084","name":"軍子宮","num":"OP18-084","pack":"[OP18]神の支配","rarity":"SPカード","rs":"SP","tags":["新弾","SP"],"offers":[{"shop":"trepla_ameyoko","price":10000,"d":"11/29"},{"shop":"wanliz2","price":10000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":6900,"d":"11/29"},"note":"OP18のSP6種の1枚。065の神の騎士団SPとは別。市況最安はスニダン等の出品（11/29）。","src":"X @tp_evolution（11/29）／@wonderliz_2nd（11/29）"},{"id":"op18_083","name":"キリンガム聖","num":"OP18-083","pack":"[OP18]神の支配","rarity":"TR（トレジャーレア）","rs":"TR","tags":["新弾"],"offers":[{"shop":"girafull_osu","price":2500,"d":"11/29"},{"shop":"wanliz2","price":2300,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"OP18のトレジャーレア。","src":"X @GIRAFULL_nagoya（11/29）／@wonderliz_2nd（11/29）"},{"id":"op18_096","name":"呼ぶぞ","num":"OP18-096","pack":"[OP18]神の支配","rarity":"R（パラレル・箔押し）","rs":"R","tags":["新弾"],"offers":[{"shop":"wanliz2","price":12000,"d":"11/29"},{"shop":"trepla_ameyoko","price":9000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"X @wonderliz_2nd・@tp_evolution（11/29）"},{"id":"op18_118","name":"モンキー・D・ルフィ","num":"OP18-118","pack":"[OP18]神の支配","rarity":"シークレットレア","rs":"SEC","tags":["新弾"],"offers":[{"shop":"trepla_ameyoko","price":1000,"d":"11/26"}],"sells":[],"psa10":null,"market":{"price":1100,"d":"11/30"},"marketSell":null,"note":"ホビステ大須も1,000円（11/25）。","src":"X @tp_evolution（11/26）／カード価格ナビ"},{"id":"eb05_010","name":"ニコ・ロビン","num":"EB05-010","pack":"[EB05]Heroines Edition vol.2","rarity":"スーパーパラレル（L）","rs":"L","tags":["SP"],"offers":[{"shop":"trepla_ameyoko","price":90000,"d":"11/26"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"X @tp_evolution（11/26）"},{"id":"eb05_014","name":"しらほし","num":"EB05-014","pack":"[EB05]Heroines Edition vol.2","rarity":"スーパーパラレル（SR）","rs":"SR","tags":["SP"],"offers":[{"shop":"trepla_ameyoko","price":50000,"d":"11/26"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"X @tp_evolution（11/26）"},{"id":"eb03_053","name":"ナミ","num":"EB03-053","pack":"[EB03]Heroines Edition","rarity":"SP","rs":"SP","tags":["SP"],"offers":[{"shop":"trepla_ameyoko","price":50000,"d":"11/26"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"X @tp_evolution（11/26）"},{"id":"eb05_016","name":"ニコ・ロビン","num":"EB05-016","pack":"[EB05]Heroines Edition vol.2","rarity":"SP（SR）","rs":"SP","tags":["SP"],"offers":[{"shop":"trepla_ameyoko","price":18000,"d":"11/26"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"X @tp_evolution（11/26）"},{"id":"op17_109","name":"シャーロット・プリン","num":"OP17-109","pack":"[OP17]世界最強の戦士","rarity":"SP（R）","rs":"SP","tags":["SP"],"offers":[{"shop":"trepla_ameyoko","price":21000,"d":"11/26"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"X @tp_evolution（11/26）"},{"id":"op14_112","name":"ボア・ハンコック","num":"OP14-112","pack":"[OP14]蒼海の七傑","rarity":"SP（SR）","rs":"SP","tags":["SP"],"offers":[{"shop":"trepla_ameyoko","price":30000,"d":"11/26"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"X @tp_evolution（11/26）"},{"id":"op16_065","name":"サカズキ","num":"OP16-065","pack":"[OP16]決戦の刻","rarity":"スーパーパラレル（SR）","rs":"SR","tags":["高額"],"offers":[{"shop":"cbtorecolo","price":120000,"d":"9/26"},{"shop":"surugaya","price":90000,"d":"11/22"},{"shop":"yuyutei","price":75000,"d":"11/29"}],"sells":[{"shop":"yuyutei","price":148000,"d":"9/25"},{"shop":"fullahead","price":148000,"d":"11/14"}],"psa10":null,"market":null,"marketSell":null,"note":"OP16のスーパーパラレル。","src":"カード価格ナビ（11/30）"},{"id":"op16_073","name":"ボルサリーノ","num":"OP16-073","pack":"[OP16]決戦の刻","rarity":"スーパーパラレル（R）","rs":"R","tags":[],"offers":[{"shop":"cbtorecolo","price":100000,"d":"9/26"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"カード価格ナビ（9/26）"},{"id":"op17_112","name":"シャーロット・リンリン","num":"OP17-112","pack":"[OP17]世界最強の戦士","rarity":"スーパーパラレル（SR）","rs":"SR","tags":[],"offers":[{"shop":"surugaya","price":90000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"カード価格ナビ（11/30）"},{"id":"st31_004","name":"モンキー・D・ルフィ","num":"ST31-004","pack":"[OP17]世界最強の戦士","rarity":"スペシャルカード（SP）","rs":"SP","tags":["SP"],"offers":[{"shop":"cardrush","price":40000,"d":"11/30"}],"sells":[{"shop":"cardrush","price":54800,"d":"11/30"}],"psa10":{"price":98300,"d":"11/26"},"market":null,"marketSell":null,"note":"","src":"altema（11/30）"},{"id":"op01_003","name":"モンキー・D・ルフィ","num":"OP01-003","pack":"[OP01]ROMANCE DAWN","rarity":"リーダー（パラレル）","rs":"L","tags":["パラレル"],"offers":[{"shop":"toretoku","price":19700,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"トレトク買取価格表（11/30）"},{"id":"op01_078","name":"ボア・ハンコック","num":"OP01-078","pack":"[OP04]謀略の王国","rarity":"SP（SR）","rs":"SP","tags":["SP"],"offers":[{"shop":"toretoku","price":33500,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"OP04収録のSP。","src":"トレトク買取価格表（11/30）"},{"id":"op08_106","name":"ナミ","num":"OP08-106","pack":"[OP09]新たなる皇帝","rarity":"SP（SR）","rs":"SP","tags":["SP"],"offers":[{"shop":"toretoku","price":15800,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"OP09収録のSP。","src":"トレトク買取価格表（11/30）"},{"id":"op01_001","name":"ロロノア・ゾロ","num":"OP01-001","pack":"[OP01]ROMANCE DAWN","rarity":"リーダー（パラレル）","rs":"L","tags":["パラレル"],"offers":[{"shop":"toretoku","price":9800,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"トレトク買取価格表（11/30）"},{"id":"op01_016","name":"ナミ","num":"OP01-016","pack":"[OP01]ROMANCE DAWN","rarity":"R（パラレル）","rs":"R","tags":["パラレル"],"offers":[{"shop":"toretoku","price":6100,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"トレトク買取価格表（11/30）"},{"id":"op01_002","name":"トラファルガー・ロー","num":"OP01-002","pack":"[OP01]ROMANCE DAWN","rarity":"リーダー（パラレル）","rs":"L","tags":["パラレル"],"offers":[{"shop":"toretoku","price":4900,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"トレトク買取価格表（11/30）"},{"id":"op02_013","name":"ポートガス・D・エース","num":"OP02-013","pack":"[OP02]頂上決戦","rarity":"SR（パラレル）","rs":"SR","tags":["パラレル"],"offers":[{"shop":"toretoku","price":1300,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"トレトク買取価格表（11/30）"},{"id":"op04_118","name":"ネフェルタリ・ビビ","num":"OP04-118","pack":"[OP04]謀略の王国","rarity":"SEC（パラレル）","rs":"SEC","tags":["パラレル"],"offers":[{"shop":"toretoku","price":520,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"トレトク買取価格表（11/30）"},{"id":"op18_001","name":"カルー","num":"OP18-001","pack":"[OP18]神の支配","rarity":"リーダー（パラレル）","rs":"L","tags":["新弾"],"offers":[],"sells":[],"psa10":null,"market":{"price":800,"d":"11/30"},"marketSell":null,"note":"","src":"カード価格ナビ（11/30）"},{"id":"op18_034","name":"フランキー","num":"OP18-034","pack":"[OP18]神の支配","rarity":"SR（パラレル）","rs":"SR","tags":["新弾"],"offers":[{"shop":"wanliz2","price":800,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"X @wonderliz_2nd（11/29）"}],"boxes":[{"id":"op18","name":"神の支配","code":"OP-18","release":"2026.11.21","msrp":5760,"offers":[{"shop":"pokeup","price":6200,"d":"11/30"},{"shop":"otachu","price":6000,"d":"11/30"},{"shop":"rudenya","price":5700,"d":"11/30"},{"shop":"homura","price":4800,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"op17","name":"世界最強の戦士","code":"OP-17","release":"2026.8.22","msrp":5760,"offers":[{"shop":"pokeup","price":7000,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"op16","name":"決戦の刻","code":"OP-16","release":"2026.5.30","msrp":5280,"offers":[{"shop":"pokeup","price":7500,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"op15","name":"神の島の冒険","code":"OP-15","release":"2026.2.28","msrp":5280,"offers":[{"shop":"pokeup","price":7600,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"op14","name":"蒼海の七傑","code":"OP-14","release":"2025.11.22","msrp":5280,"offers":[{"shop":"pokeup","price":7700,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"op13","name":"受け継がれる意志","code":"OP-13","release":"2025.8.23","msrp":5280,"offers":[{"shop":"pokeup","price":14000,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"op12","name":"師弟の絆","code":"OP-12","release":"2025.5.31","msrp":5280,"offers":[{"shop":"pokeup","price":13500,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"op11","name":"神速の拳","code":"OP-11","release":"2025.2.22","msrp":5280,"offers":[{"shop":"pokeup","price":20000,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"op10","name":"王族の血統","code":"OP-10","release":"2024.11.30","msrp":5280,"offers":[{"shop":"pokeup","price":10500,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"op09","name":"新たなる皇帝","code":"OP-09","release":"2024.8.31","msrp":5280,"offers":[{"shop":"pokeup","price":14600,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"prb01","name":"ONE PIECE CARD THE BEST","code":"PRB-01","release":"2024.3.30","msrp":5280,"offers":[{"shop":"pokeup","price":17700,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"prb02","name":"ONE PIECE CARD THE BEST vol.2","code":"PRB-02","release":"2025.7.19","msrp":5280,"offers":[{"shop":"pokeup","price":9500,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"eb03","name":"Heroines Edition","code":"EB-03","release":"2025.10.25","msrp":5280,"offers":[{"shop":"pokeup","price":9800,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"eb05","name":"Heroines Edition vol.2","code":"EB-05","release":"2026.10.24","msrp":5280,"offers":[{"shop":"pokeup","price":7200,"d":"11/30"}],"market":null,"peak":null,"note":""},{"id":"op05","name":"新時代の主役","code":"OP-05","release":"2023.8.26","msrp":5280,"offers":[],"market":null,"peak":{"price":45000,"d":"11/30","src":"買取X"},"note":"買取X調べの最高値（20店が値付け）"}],"notices":[{"shop":"girafull_osu","area":"osu","title":"OP18「神の支配」高価買取表を更新（コミパラ・描き下ろし・汎用SR）","d":"11/30"},{"shop":"wanliz2","area":"osu","title":"コミパラ・SP買取表を更新：軍子宮 250,000円 / ロビン 75,000円","d":"11/29"},{"shop":"raion","area":"osu","title":"コミパラ買取強化。状態A〜Dの4段階査定＋最低保証を設定","d":"11/30"},{"shop":"trecalimited","area":"osu","title":"ワンピース未開封BOX（テープ付き）の保証買取を実施","d":"11/30"},{"shop":"trepla_ameyoko","area":"osu","title":"12/5〜6 サイコロUPキャンペーン（ポケカ・ワンピ対象）","d":"11/30"},{"shop":"nextpro_osu","area":"osu","title":"本日のワンピース買取はOP18（神の支配）のみ受付","d":"11/30"},{"shop":"first_naha","area":"okinawa","title":"PSA10確定オリパ販売中（コミパラPSA10封入）","d":"11/30"},{"shop":"stadium_shuri","area":"okinawa","title":"OP-18 再販分（12/4販売）の購入抽選を受付中","d":"11/27"},{"shop":"mangasouko_naha","area":"okinawa","title":"トレカ買取リストを公開・強化買取中","d":"11/30"},{"shop":"labo_sapporo","area":"hokkaido","title":"ワンピース買取ピックアップリスト更新","d":"11/29"},{"shop":"pdg_sapporo","area":"hokkaido","title":"PSA10・未開封BOXを超高価買取中","d":"11/30"},{"shop":"fullcomp_sapporo","area":"hokkaido","title":"買取表は店舗公式Xで公開中","d":"11/29"}],"sets":[{"code":"OP-18","name":"神の支配","release":"2026.11.21","match":"OP18","note":"最新弾"},{"code":"OP-17","name":"世界最強の戦士","release":"2026.8.22","match":"OP17","note":""},{"code":"EB-05","name":"Heroines Edition vol.2","release":"2026.10.24","match":"EB05","note":""},{"code":"OP-13","name":"受け継がれる意志","release":"2025.8.23","match":"OP13","note":""},{"code":"EB-03","name":"Heroines Edition","release":"2025.10.25","match":"EB03","note":""}],"moves":[]},"weiss":{"key":"weiss","label":"ヴァイス","short":"ヴァイス","full":"ヴァイスシュヴァルツ","mark":"🎴","tagline":"サイン・AGR・新弾","lead":"大須・沖縄・北海道・ネットのヴァイス買取価格を比較。","shops":[{"id":"vault","name":"Vault名古屋","short":"Vault名古屋","area":"osu","addr":"名古屋市中区大須3-11-29 ハユネ山田2F","hours":"13:00-20:00（月16:00-20:00・祝不定休）","tel":"","tags":["買取","PSA10強化","ヴァイス"],"note":"上前津駅徒歩5分。ヴァイスは買取表に載っているカードのみ買取。PSA10買取表を毎日Xに更新（当日限り）。","url":"https://x.com/Vault_Nagoya","chain":null},{"id":"hbst_osu","name":"ホビーステーション 大須万松寺通店","short":"ホビーステーション","area":"osu","addr":"名古屋市中区大須3-31-2 マルフジビル1・2F","hours":"平日12:00-21:00 / 土日祝11:00-20:00","tel":"052-228-0322","tags":["買取","ヴァイス買取表","値段の出る店"],"note":"ヴァイス買取表をX（@HBST_bansyoji）で更新。ペルソナ・P5シリーズの買取を強化中。掲載価格はホビステの買取表（通販・店頭共通）です。","url":"https://x.com/HBST_bansyoji","chain":"hbst"},{"id":"clabo_osu","name":"カードラボ 名古屋大須店","short":"カードラボ","area":"osu","addr":"名古屋市中区大須3-30-40 万松寺ビル1F","hours":"11:00-20:00（買取受付〜18:00）","tel":"052-263-0601","tags":["買取","販売","32席"],"note":"上前津駅9番出口徒歩3分。買取価格はチェーン共通。ヴァイスのシングル入荷をX（@osu_clabo）で発信。","url":"https://www.c-labo.jp/shop/nagoyaoosu/","chain":"clabo"},{"id":"tp_osu","name":"トレカプラザ55 大須店","short":"トレカプラザ55","area":"osu","addr":"名古屋市中区大須3-30-93 メガタウン1F","hours":"12:00-20:00","tel":"","tags":["買取","ヴァイス"],"note":"ヴァイス買取表をX（@tp_osu）で更新。SP・SSP・OFR・SECのサインを強化買取。","url":"https://x.com/tp_osu","chain":null},{"id":"tp_ameyoko","name":"トレカプラザ55 大須アメ横店","short":"トレカプラザ55","area":"osu","addr":"名古屋市中区大須3-30-86 第1アメ横ビル2F","hours":"10:00-20:00","tel":"052-211-7522","tags":["買取","デュエルスペース130席"],"note":"SP/SSP/OFR/SECの買取表をX（@tp_evolution）で公開。","url":"https://x.com/tp_evolution","chain":null},{"id":"nextpro2","name":"NextPro 大須2号店","short":"NextPro","area":"osu","addr":"","hours":"店舗Xでご確認ください","tel":"","tags":["買取","ヴァイス買取表"],"note":"ヴァイスの新弾・旧弾の買取表をX（@NextPro0002）で毎日更新。ペルソナ30thのSSP/SP/SR/RRRを掲載。","url":"https://x.com/NextPro0002","chain":"nextpro2"},{"id":"surugaya_osu","name":"駿河屋 名古屋大須トレカ・ボードゲーム館","short":"駿河屋","area":"osu","addr":"名古屋市中区大須3-16-11","hours":"12:00-20:00 年中無休","tel":"052-684-6699","tags":["買取","販売","チェーン共通"],"note":"買取価格は駿河屋の買取検索・全店で共通の価格表。X（@suruga758tb）で買取情報を発信。店頭査定で状態により減額があります。","url":"https://x.com/suruga758tb","chain":"surugaya"},{"id":"girafull_osu","name":"GIRAFULL名古屋大須店","short":"GIRAFULL名古屋大須店","area":"osu","addr":"名古屋市中区大須3-11-29 ハユネ山田1F","hours":"平日12:00-20:00 / 土日祝10:00-20:00","tel":"052-243-2652","tags":["買取"],"note":"旧フルコンプ大須店。ヴァイスの取扱は店頭でご確認ください。","url":"","chain":null},{"id":"playze_osu","name":"プレイズ 大須店","short":"プレイズ","area":"osu","addr":"名古屋市中区大須4-11-5 Z’sビル2F","hours":"平日12:00-21:00 / 土日祝10:00-21:00","tel":"052-212-9181","tags":["買取"],"note":"上前津駅10番出口から徒歩3分。ヴァイスの取扱は店頭でご確認ください。","url":"","chain":null},{"id":"trecalimited","name":"トレカリミテッド","short":"トレカリミテッド","area":"osu","addr":"名古屋市中区大須3-30-93 メガタウン1F","hours":"営業時間は店舗Xで確認","tel":"","tags":["BOX保証買取","PSA10"],"note":"未開封BOX（シュリンク・テープ付き）の保証買取を実施。","url":"","chain":null},{"id":"bee_osu","name":"Bee本舗名古屋大須店","short":"Bee本舗名古屋大須店","area":"osu","addr":"名古屋市中区大須3-11-34","hours":"平日12:00-20:00 / 土日祝11:00-20:00","tel":"052-253-6647","tags":["買取"],"note":"買取受付は閉店1時間前まで。","url":"","chain":null},{"id":"tcg193","name":"トレカショップ193 大須店","short":"トレカショップ193","area":"osu","addr":"名古屋市中区大須3-26-21","hours":"月〜木12:00-21:00 / 金〜日祝10:00-20:00","tel":"052-242-0193","tags":["買取"],"note":"","url":"","chain":null},{"id":"ryusei","name":"竜星の嵐 名古屋店","short":"竜星の嵐","area":"osu","addr":"名古屋市中村区椿町21-5 櫻木ビル3F","hours":"平日12:00-22:00 / 土日祝10:00-22:00","tel":"052-414-5664","tags":["買取","182席"],"note":"名古屋駅徒歩5分。大型大会も開催。","url":"","chain":null},{"id":"jtc_naha","name":"Japan TCG Center 那覇沖映通り店","short":"Japan","area":"okinawa","addr":"那覇市牧志1-19-29 D-nahaビル B1F（ジュンク堂書店B1）","hours":"10:00-21:00","tel":"050-1726-7463","tags":["買取","BOOKOFFグループ","64席","ヴァイス"],"note":"美栄橋駅徒歩2分。ヴァイスも買取・販売。自由対戦スペース最大64席。","url":"https://www.bookoff.co.jp/shop/shop68002.html","chain":null},{"id":"surugaya_naha","name":"駿河屋 那覇沖映通り店","short":"駿河屋","area":"okinawa","addr":"那覇市牧志1-19-29 D-naha B1F（ジュンク堂書店那覇店内）","hours":"10:00-21:00 年中無休","tel":"","tags":["買取","販売","チェーン共通"],"note":"トレカの買取はポケカ・遊戯王・デュエマ・ワンピ・ヴァイスの5タイトル。買取成立で立体駐車場1時間無料。買取価格は駿河屋の共通価格表。","url":"","chain":"surugaya"},{"id":"mangasouko_naha","name":"マンガ倉庫 那覇店","short":"マンガ倉庫","area":"okinawa","addr":"那覇市高良3-1-12","hours":"9:00-24:00","tel":"098-891-8181","tags":["買取","ヴァイス","ホロライブ"],"note":"赤嶺駅徒歩2分。トレカ買取リストを公開。ヴァイス・ホロライブも取扱。","url":"https://mangasouko-okinawa.com/naha/","chain":null},{"id":"cardbox_chatan","name":"CARDBOX 北谷店","short":"CARDBOX","area":"okinawa","addr":"中頭郡北谷町美浜9-8 シーサイドスクエア1階C","hours":"平日14:00-20:00 / 土日12:00-20:00（火・水休）","tel":"","tags":["買取","ヴァイス"],"note":"美浜エリア。ヴァイスを含む多ジャンルの買取。","url":"","chain":null},{"id":"mint_ok","name":"MINT沖縄店","short":"MINT沖縄店","area":"okinawa","addr":"中頭郡北中城村ライカム1 イオンモール沖縄ライカム4F","hours":"10:00-22:00","tel":"","tags":["買取"],"note":"買取ジャンルは日によって異なります（店舗Xで案内）。","url":"","chain":null},{"id":"jtc_rycom","name":"Japan TCG Center イオンモール沖縄ライカム店","short":"Japan","area":"okinawa","addr":"中頭郡北中城村字ライカム1 イオンモール沖縄ライカム4F","hours":"10:00-22:00","tel":"","tags":["買取","ヴァイス"],"note":"駐車場4,000台。","url":"","chain":null},{"id":"clabo_sapporo","name":"カードラボ 札幌店","short":"カードラボ","area":"hokkaido","addr":"札幌市中央区南2条西1-5 丸大ビル4F","hours":"12:00-21:00（買取受付〜20:15）","tel":"011-596-0520","tags":["買取","64席","サイン充実"],"note":"大通駅地下通路35番出口から徒歩3分。ヴァイス買取情報を店舗ブログ・X（@sappo_labo）で更新。","url":"https://www.c-labo.jp/shop/sapporo/","chain":"clabo"},{"id":"fullcomp_sapporo","name":"フルコンプ PLAYERS CENTER 札幌駅前店","short":"フルコンプ","area":"hokkaido","addr":"札幌市中央区北4条西2-1-25 札幌TRビル8F","hours":"11:00-21:00","tel":"011-208-2652","tags":["買取","200席"],"note":"札幌駅徒歩2分。買取表は店舗X（@fc_sapporo）で公開。","url":"https://inspire-jp.net/fc-sapporo/","chain":null},{"id":"amenity_sapporo","name":"アメニティードリーム札幌店","short":"アメニティードリーム札幌店","area":"hokkaido","addr":"札幌市中央区南3条西3-11 N・MESSEビルB1","hours":"12:00-21:00","tel":"","tags":["買取","72席"],"note":"すすきの駅1番出口徒歩4分。","url":"https://x.com/amenitysapporo","chain":null},{"id":"surugaya_norbesa","name":"駿河屋 札幌ノルベサ店","short":"駿河屋","area":"hokkaido","addr":"札幌市中央区南3条西5-1-1 ノルベサ1F・3F","hours":"11:00-22:00","tel":"","tags":["買取","販売","チェーン共通"],"note":"すすきの駅徒歩3分。1Fが買取、3Fが販売。買取価格は駿河屋の共通価格表。","url":"https://x.com/suruga_norbesa","chain":"surugaya"},{"id":"ys_sapporo","name":"イエローサブマリン 札幌GAME SHOP","short":"イエローサブマリン","area":"hokkaido","addr":"札幌市中央区南3条西4-12-1 アルシュ4F","hours":"月〜木11:00-21:00 / 金〜日祝10:00-21:00","tel":"","tags":["買取","36席"],"note":"ヴァイスは新品・シングルとも取扱。","url":"https://x.com/YS_SAPPORO1","chain":null},{"id":"batoloco_sapporo","name":"TCバトロコ 札幌狸小路","short":"TCバトロコ","area":"hokkaido","addr":"札幌市中央区南3条西4-12-1 アルシュビル4F","hours":"平日12:00-22:00 / 土日祝10:00-22:00","tel":"","tags":["買取"],"note":"市電「狸小路駅」徒歩1分。","url":"https://x.com/batoloco_sappor","chain":null},{"id":"yuyu","name":"遊々亭","short":"遊々亭","area":"net","addr":"宅配買取・通販","hours":"24時間受付","tel":"","tags":["買取","販売","掲載数No.1"],"note":"11/30までの2日間に15,779枚の買取価格を公開。送料は自己負担、買取1万円以上は本人確認あり。","url":"https://yuyu-tei.jp/top/ws","chain":"yuyu"},{"id":"pb","name":"PRICE BASE","short":"PRICE","area":"net","addr":"宅配買取","hours":"24時間受付","tel":"","tags":["買取","1枚から","送料・査定料無料"],"note":"直近30日で比べた30,231回のうち62%で最高値を付けた店。振込事務手数料300円。沖縄・離島は無料キット対象外。","url":"https://price-base.com/useful/ws-kaitori","chain":"pb"},{"id":"fukufuku","name":"福福トレカ","short":"福福トレカ","area":"net","addr":"秋葉原店頭・宅配買取","hours":"平日13:00-20:45 / 土日祝10:00-20:45","tel":"","tags":["買取","買取成立で送料返金"],"note":"比べた4,453回のうち60%で最高値。ヴァイスも買取対象。","url":"","chain":null},{"id":"clabo_net","name":"カードラボ オンライン買取","short":"カードラボ","area":"net","addr":"ネット買取","hours":"24時間受付","tel":"","tags":["買取"],"note":"店頭とは別のオンライン買取価格。","url":"https://www.c-labo-kaitori.jp/","chain":null},{"id":"torecolo","name":"CBトレコロ","short":"CBトレコロ","area":"net","addr":"ネット買取","hours":"24時間受付","tel":"","tags":["買取","3,000円以上送料無料"],"note":"高額帯の買取に強い。","url":"https://www.torecolo.jp/","chain":"torecolo"},{"id":"surugaya_net","name":"駿河屋 通信買取","short":"駿河屋","area":"net","addr":"ネット買取","hours":"24時間受付","tel":"","tags":["買取","チェーン共通"],"note":"かんたん買取は振込手数料660円、あんしん買取は880円。買取価格は店頭と同じ共通価格表。","url":"https://www.suruga-ya.jp/","chain":"surugaya"},{"id":"otachu","name":"おたちゅう。秋葉原5号店","short":"おたちゅう。秋葉原5号店","area":"net","addr":"東京都千代田区外神田（秋葉原）","hours":"店舗Xでご確認ください","tel":"","tags":["買取","タイトル別買取表"],"note":"タイトル別の買取価格表を公開（GBFは10/20更新）。美品の価格で、買取を保証するものではありません。","url":"https://otachu-akiba.com/1gocard/buying_price/weiss-schwarz/","chain":"otachu"}],"cards":[{"id":"dal_agr","name":"不敵な笑み","num":"DAL/W131-061A","pack":"デート・ア・ライブ Vol.3","rarity":"AGR（初版限定・直筆サイン）","rs":"AGR","tags":["超高額","AGR"],"offers":[{"shop":"pb","price":2000000,"d":"11/29"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"初版限定のAGR。確認できた買取はPRICE BASEのみで、平均買取も同額。","src":"PRICE BASE 買取目安表（11/30）／ヴァイス相場ナビ（11/29）"},{"id":"ovl_agr1","name":"全てを御身に","num":"OVL/SE54-64A","pack":"オーバーロード","rarity":"AGR（直筆サイン）","rs":"AGR","tags":["超高額","AGR"],"offers":[{"shop":"pb","price":1400000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE 買取目安表（11/30）"},{"id":"knk_agr","name":"彼女と涙","num":"KNK/W132-069A","pack":"彼女、お借りします Vol.2","rarity":"AGR（直筆サイン）","rs":"AGR","tags":["超高額","AGR"],"offers":[{"shop":"pb","price":1000000,"d":"11/27"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"同じ名前のRRRは1,000円。AGRは初版限定で、番号末尾がA。","src":"PRICE BASE 買取目安表（11/30）"},{"id":"dal_agr2","name":"戦いの行方","num":"DAL/W131-101A","pack":"デート・ア・ライブ Vol.3","rarity":"AGR（直筆サイン）","rs":"AGR","tags":["超高額","AGR"],"offers":[{"shop":"pb","price":1000000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE 買取目安表（11/30）"},{"id":"mki_agr","name":"そういうとこだよ","num":"MKI/W126-099A","pack":"負けヒロインが多すぎる！","rarity":"AGR（直筆サイン・シリアル入り）","rs":"AGR","tags":["超高額","AGR"],"offers":[{"shop":"pb","price":900000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"直筆サイン＋シリアルナンバー入り。","src":"PRICE BASE 買取目安表（11/30）"},{"id":"ovl_agr2","name":"それでは少し遊んでやろう","num":"OVL/SE54-82A","pack":"オーバーロード","rarity":"AGR（直筆サイン）","rs":"AGR","tags":["AGR"],"offers":[{"shop":"pb","price":700000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE 買取目安表（11/30）"},{"id":"bd_agr","name":"私たちの新しい未来へ","num":"BD/WE49-40A","pack":"BanG Dream!","rarity":"AGR（直筆サイン）","rs":"AGR","tags":["AGR"],"offers":[{"shop":"pb","price":500000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE 買取目安表（11/30）"},{"id":"prs_agr","name":"TAKE YOUR HEART.","num":"PRS/S138-096A","pack":"Persona 30th Anniversary","rarity":"AGR（初版限定・福山潤 直筆サイン）","rs":"AGR","tags":["新弾","AGR","販売のみ"],"offers":[],"sells":[],"psa10":null,"market":null,"marketSell":{"price":749900,"d":"11/27"},"note":"新弾の初版限定AGR。11/27時点で販売価格約749,900円が確認できていますが、買取価格はまだ確認できていません。","src":"トレカの地図「Persona 30th Anniversary」（11/27）"},{"id":"lrc_sir1","name":"夏祭り満喫中 たきな","num":"LRC/WE47-49SIR","pack":"リコリス・リコイル","rarity":"SIR（箔押しサイン）","rs":"SIR","tags":["高額","SIR"],"offers":[{"shop":"pb","price":230000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"SIRは直筆・箔押しのサイン仕様。","src":"PRICE BASE 買取目安表（11/30）"},{"id":"gim_sir","name":"ぜったい追いついてやる！","num":"GIM/W124-032SIR","pack":"学園アイドルマスター","rarity":"SIR（箔押しサイン）","rs":"SIR","tags":["高額","SIR"],"offers":[{"shop":"pb","price":220000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE 買取目安表（11/30）"},{"id":"sby_abr","name":"国民的人気女優 桜島 麻衣","num":"SBY/W136-046EX","pack":"青春ブタ野郎","rarity":"ABR（箔押しサイン）","rs":"ABR","tags":["高額","ABR"],"offers":[{"shop":"pb","price":180000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"サイン入り。","src":"PRICE BASE 買取目安表（11/30）"},{"id":"rz_rem","name":"かけがえのない存在 レム","num":"RZ/S116-076EX","pack":"Re:ゼロから始める異世界生活 Vol.3","rarity":"SEC+（虹箔押しサイン）","rs":"SECP","tags":["高額","SEC+"],"offers":[{"shop":"pb","price":150000,"d":"11/30"},{"shop":"surugaya","price":158400,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"レアリティはSEC+（虹箔押しサイン入り）。駿河屋の買取検索では158,400円。","src":"PRICE BASE 買取目安表（11/30）／駿河屋 買取検索（11/30閲覧）"},{"id":"rz_emilia","name":"導き出した答え エミリア","num":"RZ/S116-027EX","pack":"Re:ゼロから始める異世界生活 Vol.3","rarity":"SEC+（虹箔押しサイン）","rs":"SECP","tags":["SEC+"],"offers":[{"shop":"pb","price":95000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE 買取目安表（11/30）"},{"id":"lrc_sir2","name":"夏をおすそわけ 千束","num":"LRC/WE47-20SIR","pack":"リコリス・リコイル","rarity":"SIR（箔押しサイン）","rs":"SIR","tags":["SIR"],"offers":[{"shop":"pb","price":150000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE 買取目安表（11/30）"},{"id":"lrc_sir3","name":"待ち合わせ たきな","num":"LRC/WE47-40SIR","pack":"リコリス・リコイル","rarity":"SIR（箔押しサイン）","rs":"SIR","tags":["SIR"],"offers":[{"shop":"pb","price":150000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE 買取目安表（11/30）"},{"id":"fdd_rias","name":"主従を越えた愛 リアス","num":"Fdd/W120-076SEC","pack":"富士見ファンタジア文庫","rarity":"SEC（サイン入り）","rs":"SEC","tags":["SEC"],"offers":[{"shop":"pb","price":110000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE 買取目安表（11/30）"},{"id":"fdl_kurumi","name":"繰り返す覚悟 狂三","num":"Fdl/W120-077SEC","pack":"富士見ファンタジア文庫","rarity":"SEC（サイン入り）","rs":"SEC","tags":["SEC"],"offers":[{"shop":"pb","price":110000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"PRICE BASE 買取目安表（11/30）"},{"id":"nik_cin","name":"“ガラスの靴・フルコンタクト”シンデレラ","num":"NIK/S135-030","pack":"勝利の女神:NIKKE Vol.2","rarity":"SEC","rs":"SEC","tags":["新弾","SEC","最高額"],"offers":[{"shop":"pb","price":150000,"d":"11/28"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"S135の最高買取。確認できたのはPRICE BASEのみ（平均も同額）。","src":"ヴァイス相場ナビ（11/30）／PRICE BASE（11/28）"},{"id":"nik_cin_s","name":"“ガラスの靴・フルコンタクト”シンデレラ（サイン入り）","num":"NIK/S135-030SEC","pack":"勝利の女神:NIKKE Vol.2","rarity":"SEC（金箔押しサイン）","rs":"SEC","tags":["新弾","SEC"],"offers":[{"shop":"clabo","price":130000,"d":"11/27"},{"shop":"surugaya","price":63000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":188000,"d":"11/27"},"note":"同番号でもサインの有無で別カード扱い。3店の最高値がカードラボ130,000円（平均123,333円）。","src":"ヴァイス相場ナビ（11/30）／駿河屋 買取検索（11/30閲覧）"},{"id":"nik_rapi","name":"ラピ：レッドフード","num":"NIK/S135-058","pack":"勝利の女神:NIKKE Vol.2","rarity":"SEC","rs":"SEC","tags":["新弾","SEC"],"offers":[{"shop":"pb","price":120000,"d":"11/28"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"ヴァイス相場ナビ（11/30）"},{"id":"nik_rapi_s","name":"ラピ：レッドフード（サイン入り）","num":"NIK/S135-058SEC","pack":"勝利の女神:NIKKE Vol.2","rarity":"SEC（金箔押しサイン）","rs":"SEC","tags":["新弾","SEC"],"offers":[{"shop":"hbst","price":90000,"d":"11/24"},{"shop":"surugaya","price":79000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":138000,"d":"11/24"},"note":"9店を比べてホビーステーションが最高値（平均87,667円）。","src":"ヴァイス相場ナビ（11/30）／駿河屋 買取検索（11/30閲覧）"},{"id":"hol_suisei_ssp","name":"STELLAR into the GALAXY 星街すいせい","num":"HOL/W104-123SSP","pack":"ホロライブプロダクション Vol.2","rarity":"SSP（虹箔押しサイン）","rs":"SSP","tags":["高額","SSP","価格差大"],"offers":[{"shop":"pb","price":150000,"d":"11/30"},{"shop":"surugaya","price":264000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":398000,"d":"9/6"},"note":"駿河屋の買取が264,000円で、PRICE BASEより114,000円高い。販売は398,000円の記録（9/6）。","src":"PRICE BASE 買取目安表（11/30）／駿河屋 買取検索（11/30閲覧）／ヴァイス相場ナビ"},{"id":"hol_marine","name":"海で遊んだ後は… 宝鐘マリン","num":"HOL/W104-081","pack":"ホロライブプロダクション Vol.2","rarity":"SSP（虹箔押しサイン）","rs":"SSP","tags":["SSP"],"offers":[{"shop":"clabo","price":150000,"d":"11/26"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"カードラボの記録は11/19から150,000円で変わらず。","src":"ヴァイス相場ナビ（11/30）"},{"id":"hol_marine_s","name":"海で遊んだ後は… 宝鐘マリン（サイン入り）","num":"HOL/W104-081SSP","pack":"ホロライブプロダクション Vol.2","rarity":"SSP（虹箔押しサイン）","rs":"SSP","tags":["SSP"],"offers":[{"shop":"pb","price":110000,"d":"11/30"},{"shop":"surugaya","price":120000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"3店の平均は116,667円。","src":"PRICE BASE 買取目安表（11/30）／駿河屋 買取検索（11/30閲覧）"},{"id":"hol_sp_suisei","name":"輝くステージへ 星街すいせい","num":"HOL/W91-T004SP","pack":"ホロライブプロダクション","rarity":"SP（金箔押しサイン）","rs":"SP","tags":["SP","価格差大","急騰"],"offers":[{"shop":"torecolo","price":200000,"d":"9/24"},{"shop":"yuyu","price":75000,"d":"11/28"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"トレコロの200,000円は9/24時点。遊々亭は11/28に75,000円まで下げ、前週比+83.3%（平均137,500円）。","src":"ヴァイス相場ナビ（11/30）"},{"id":"ovl_sp_albedo","name":"無窮の献身 アルベド","num":"OVL/S62-T09SP","pack":"オーバーロード","rarity":"SP（金箔押しサイン）","rs":"SP","tags":["高額","SP","価格差大"],"offers":[{"shop":"yuyu","price":300000,"d":"11/27"},{"shop":"torecolo","price":200000,"d":"9/27"},{"shop":"surugaya","price":198000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"遊々亭300,000円が最高。駿河屋は198,000円（Sランクは263,300円）。前週比−16.7%。","src":"ヴァイス相場ナビ（11/30）／駿河屋 買取検索（11/30閲覧）"},{"id":"brd_eustia","name":"プールパーティ ユースティア","num":"BRD/W139-002EX","pack":"ブラウンダスト2","rarity":"SEC（サイン入り）","rs":"SEC","tags":["SEC","4店比較"],"offers":[{"shop":"yuyu","price":72000,"d":"11/28"},{"shop":"hbst","price":70000,"d":"11/26"},{"shop":"pb","price":64000,"d":"11/28"},{"shop":"clabo","price":58000,"d":"11/28"}],"sells":[{"shop":"clabo","price":72800,"d":"11/26"},{"shop":"hbst","price":79800,"d":"11/22"},{"shop":"yuyu","price":89800,"d":"11/28"}],"psa10":null,"market":null,"marketSell":null,"note":"4店比較で最高は遊々亭72,000円、最安はカードラボ58,000円（差14,000円）。30日で+6%。","src":"ヴァイス相場ナビ（11/30・4店比較）"},{"id":"brd_wilhelmina","name":"フローズン・クイーン ウィルヘルミナ","num":"BRD/W139-077EX","pack":"ブラウンダスト2","rarity":"SEC（サイン入り）","rs":"SEC","tags":["SEC"],"offers":[{"shop":"pb","price":78000,"d":"11/26"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"W139のSECでは最高値（セット内1位）。","src":"ヴァイス相場ナビ（11/30）"},{"id":"prs_joker_ssp","name":"理不尽に抗う反逆の意思 “ジョーカー” P5 主人公","num":"PRS/S138-059SSP","pack":"Persona 30th Anniversary","rarity":"SSP（金箔押しサイン）","rs":"SSP","tags":["新弾","SSP","最高額"],"offers":[{"shop":"pb","price":68000,"d":"11/27"},{"shop":"nextpro2","price":35000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":73130,"d":"11/27"},"note":"新弾の最高額。遊々亭の販売は79,800円前後（11/27）。ネクプロ2号店は35,000円で、店舗差が大きい。","src":"PRICE BASE 買取目安表（11/27）／X @NextPro0002（11/30）／トレカの地図（11/27）"},{"id":"prs_p3_ssp","name":"『絆』を紡ぐ心 P3 主人公","num":"PRS/S138-099SSP","pack":"Persona 30th Anniversary","rarity":"SSP（金箔押しサイン）","rs":"SSP","tags":["新弾","SSP"],"offers":[{"shop":"pb","price":30000,"d":"11/27"},{"shop":"nextpro2","price":18000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":38130,"d":"11/27"},"note":"","src":"PRICE BASE 買取目安表（11/27）／X @NextPro0002（11/30）"},{"id":"prs_p4_ssp","name":"真実を求める心 P4 主人公","num":"PRS/S138-003SSP","pack":"Persona 30th Anniversary","rarity":"SSP（金箔押しサイン）","rs":"SSP","tags":["新弾","SSP"],"offers":[{"shop":"pb","price":15000,"d":"11/27"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":19800,"d":"11/27"},"note":"","src":"PRICE BASE 買取目安表（11/27）"},{"id":"prs_p3p_ssp","name":"『絆』を紡ぐ心 P3P 主人公","num":"PRS/S138-098SSP","pack":"Persona 30th Anniversary","rarity":"SSP（金箔押しサイン）","rs":"SSP","tags":["新弾","SSP"],"offers":[{"shop":"pb","price":9000,"d":"11/27"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":15800,"d":"11/27"},"note":"","src":"PRICE BASE 買取目安表（11/27）"},{"id":"prs_take","name":"TAKE YOUR HEART.","num":"PRS/S138-096Rb","pack":"Persona 30th Anniversary","rarity":"RRR（箔押し入り）","rs":"RRR","tags":["新弾","RRR"],"offers":[{"shop":"pb","price":8000,"d":"11/27"},{"shop":"nextpro2","price":8000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":11530,"d":"11/27"},"note":"PRICE BASEとネクプロ2号店が同額8,000円。","src":"PRICE BASE 買取目安表（11/27）／X @NextPro0002（11/30）"},{"id":"prs_memento","name":"MEMENTO MORI.","num":"PRS/S138-123Rb","pack":"Persona 30th Anniversary","rarity":"RRR（箔押し入り）","rs":"RRR","tags":["新弾","RRR"],"offers":[{"shop":"pb","price":6500,"d":"11/27"},{"shop":"nextpro2","price":6000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":9590,"d":"11/27"},"note":"","src":"PRICE BASE 買取目安表（11/27）／X @NextPro0002（11/30）"},{"id":"prs_joker_sr","name":"理不尽に抗う反逆の意思 “ジョーカー” P5 主人公（SR）","num":"PRS/S138-059Sb","pack":"Persona 30th Anniversary","rarity":"SR（箔押し入り）","rs":"SR","tags":["新弾","SR"],"offers":[{"shop":"pb","price":7000,"d":"11/27"},{"shop":"nextpro2","price":5000,"d":"11/30"}],"sells":[],"psa10":null,"market":null,"marketSell":{"price":9590,"d":"11/27"},"note":"","src":"PRICE BASE 買取目安表（11/27）／X @NextPro0002（11/30）"},{"id":"gbf_nier","name":"嘆きの恋人 ニーア","num":"GBF/S134-089SSP","pack":"グランブルーファンタジー","rarity":"SSP（金箔押しサイン）","rs":"SSP","tags":["SSP"],"offers":[{"shop":"otachu","price":19000,"d":"10/20"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"おたちゅう。の買取表は10/20更新。美品の価格で、買取を保証するものではありません。","src":"おたちゅう。秋葉原5号店 買取表（10/20）"},{"id":"gbf_anila","name":"南南西の守護神 アニラ","num":"GBF/S134-025SP","pack":"グランブルーファンタジー","rarity":"SP（金箔押しサイン）","rs":"SP","tags":["SP"],"offers":[{"shop":"otachu","price":32000,"d":"10/20"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"おたちゅう。秋葉原5号店 買取表（10/20）"},{"id":"gbf_vikala","name":"北の守護神 ビカラ","num":"GBF/S134-026SP","pack":"グランブルーファンタジー","rarity":"SP（金箔押しサイン）","rs":"SP","tags":["SP"],"offers":[{"shop":"otachu","price":32000,"d":"10/20"}],"sells":[],"psa10":null,"market":null,"marketSell":null,"note":"","src":"おたちゅう。秋葉原5号店 買取表（10/20）"}],"boxes":[{"id":"W46","name":"D.S. -Dal Segno- ＆ D.C.Ⅲ With You","code":"W46","release":"","msrp":null,"offers":[],"market":{"price":95950,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"S116","name":"「Re:ゼロから始める異世界生活」Vol.3","code":"S116","release":"2024.11.22","msrp":null,"offers":[],"market":{"price":12300,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"S119","name":"アズールレーン Vol.2","code":"S119","release":"2025.1.17","msrp":null,"offers":[],"market":{"price":10450,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"W104","name":"ホロライブプロダクション Vol.2","code":"W104","release":"2023.3.24","msrp":null,"offers":[],"market":{"price":8000,"d":"11/21"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"W132","name":"彼女、お借りします Vol.2","code":"W132","release":"2025.10.31","msrp":null,"offers":[],"market":{"price":7841,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"S135","name":"勝利の女神:NIKKE Vol.2","code":"S135","release":"2026.9.19","msrp":null,"offers":[],"market":{"price":7000,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"W127","name":"あおぎり高校","code":"W127","release":"2025.6.13","msrp":null,"offers":[],"market":{"price":6499,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"S130","name":"東方Project 〜 Black and White Lotus Land.","code":"S130","release":"2026.5.30","msrp":null,"offers":[],"market":{"price":5990,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"W133","name":"きんいろモザイク 15th Anniversary","code":"W133","release":"2025.11.14","msrp":null,"offers":[],"market":{"price":5800,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"W125","name":"MyGO!!!!! × Ave Mujica","code":"W125","release":"2025.2.28","msrp":null,"offers":[],"market":{"price":5750,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"S125","name":"プロジェクトセカイ Vol.3","code":"S125","release":"2025.12.26","msrp":null,"offers":[],"market":{"price":5200,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"S136","name":"葬送のフリーレン Vol.2","code":"S136","release":"2026.8.28","msrp":null,"offers":[],"market":{"price":3900,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"S132","name":"Re:ゼロから始める異世界生活 Vol.4","code":"S132","release":"2026.7.24","msrp":null,"offers":[],"market":{"price":3799,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"},{"id":"SE55","name":"アイドルマスター ミリオンライブ！","code":"SE55","release":"2019.1.25","msrp":null,"offers":[],"market":{"price":2988,"d":"11/30"},"note":"未開封BOXの販売相場（買取価格ではありません）"}],"notices":[{"shop":"vault","area":"osu","title":"ヴァイスPSA10の買取表を毎日更新（当日限り・買取表記載カードのみ）","d":"11/30"},{"shop":"nextpro2","area":"osu","title":"ペルソナ30thのSSP・SP・SR・RRR買取表を更新：JOKER SSP 35,000 / P3主人公 SSP 18,000","d":"11/30"},{"shop":"hbst_osu","area":"osu","title":"ペルソナ・P5シリーズの買取を強化中（P5主人公 1,000円など）","d":"11/27"},{"shop":"tp_osu","area":"osu","title":"ホロライブ Re:Mix のSP・SSP・OFR・SEC買取を強化中","d":"11/30"},{"shop":"surugaya_osu","area":"osu","title":"ヴァイスシュヴァルツ高価買取中（大須TB館）","d":"11/30"},{"shop":"clabo_osu","area":"osu","title":"「Happy New Year アイ」SSPなどヴァイスのシングル入荷","d":"11/27"},{"shop":"yuyu","area":"net","title":"WSサインカード入荷情報を11/25更新／夢限大みゅーたいぷ販売価格を更新","d":"11/25"},{"shop":"pb","area":"net","title":"Persona 30th Anniversaryの買取目安表を公開","d":"11/27"},{"shop":"jtc_naha","area":"okinawa","title":"ヴァイスを含む多ジャンルの買取・販売。対戦スペース最大64席","d":"11/30"},{"shop":"mangasouko_naha","area":"okinawa","title":"トレカ買取リストを公開・強化買取中","d":"11/30"},{"shop":"clabo_sapporo","area":"hokkaido","title":"ヴァイスシュヴァルツ買取情報を店舗ブログ・Xで更新","d":"11/30"},{"shop":"fullcomp_sapporo","area":"hokkaido","title":"ヴァイスなど各タイトルの買取表を店舗Xで公開中","d":"11/29"}],"sets":[{"code":"PRS/S138","name":"Persona 30th Anniversary","release":"2026.11.27","match":"PRS/S138","note":"最新弾"},{"code":"NIK/S135","name":"勝利の女神:NIKKE Vol.2","release":"2026.9.19","match":"NIK/S135","note":""},{"code":"SFN/S136","name":"葬送のフリーレン Vol.2","release":"2026.8.28","match":"SFN/S136","note":""},{"code":"OSK/S133","name":"【推しの子】 Vol.3","release":"2026.8.7","match":"OSK/S133","note":""},{"code":"RZ/S132","name":"Re:ゼロから始める異世界生活 Vol.4","release":"2026.7.24","match":"RZ/S132","note":""},{"code":"BRD/W139","name":"ブラウンダスト2","release":"2026.7.3","match":"BRD/W139","note":""},{"code":"GBF/S134","name":"グランブルーファンタジー","release":"2026.6.26","match":"GBF/S134","note":""},{"code":"東方/S130","name":"東方Project 〜 Black and White Lotus Land.","release":"2026.5.30","match":"東方/S130","note":""}],"moves":[{"name":"引き金に指を掛けたのは 狂三","num":"DAL/W131-036EX","rs":"SEC","price":128333,"pct":"+133.3%","up":true},{"name":"輝くステージへ 星街すいせい","num":"HOL/W91-T004SP","rs":"SP","price":137500,"pct":"+83.3%","up":true},{"name":"The world is all yours. アルベド","num":"OVL/SE54-45EX","rs":"SEC","price":78750,"pct":"+215%","up":true},{"name":"無窮の献身 アルベド","num":"OVL/S62-T09SP","rs":"SP","price":250000,"pct":"−16.7%","up":false},{"name":"全ては理想郷のために アインズ","num":"OVL/SE51-50EX","rs":"SEC","price":34000,"pct":"−43.3%","up":false},{"name":"主人公＆アルセーヌ / JOKER","num":"P5/S45-001SP","rs":"SP","price":65000,"pct":"−27.8%","up":false}]}}};
+const AREAS = DATA.areas;
+const GAMES = DATA.games;
+const GAME_KEYS = Object.keys(GAMES);
+const STORE_KEYS = {
+  game:'toreca_navi_game_v1', area:'toreca_navi_area_v1',
+  favs:'toreca_navi_favs_v1', est:'toreca_navi_est_v1'
+};
+const VIEWS = ['home','search','stores','favs','estimate','box','psa','gap','saya','guarantee'];
+const PRICE_OPTS = [
+  {id:'all', label:'すべての価格'},
+  {id:'u5', label:'〜5万円', max:50000},
+  {id:'u10', label:'〜10万円', max:100000},
+  {id:'u50', label:'〜50万円', max:500000},
+  {id:'u100', label:'〜100万円', max:1000000},
+  {id:'o100', label:'💎100万〜', min:1000000}
+];
+const CHIPS = {
+  pokeca:[['all','すべて'],['new','新弾'],['high','10万〜'],['psa','PSA10'],['mb','マスボ'],['retro','レトロ']],
+  onepiece:[['all','すべて'],['new','新弾'],['high','10万〜'],['psa','PSA10'],['para','SP・パラ']],
+  weiss:[['all','すべて'],['new','新弾'],['high','10万〜'],['sign','サイン'],['agr','AGR']]
+};
+const SOURCES = {
+  pokeca:'カード価格ナビ（11/30）／フルコンプONLINE買取リスト（11/30）／トレカの地図（11/30）／pokeso（11/30）／買取北斎（11/30）／トレカ買取レーダー（11/30）／各店公式X（ワンリズ・トレカチャンピオン・GIRAFULL・トレカキャンプ・トレカリミテッド）／全国トレカマップ（BOOKOFF那覇与儀・カードラボ札幌）',
+  onepiece:'カード価格ナビ・altema・トレトク・各店公式Xなど、work/onepiece-site で検証済みのデータ（2026/11/21〜11/30確認）',
+  weiss:'ヴァイス相場ナビ・PRICE BASE・駿河屋買取検索・おたちゅう。・各店公式Xなど、work/weiss-site で検証済みのデータ（2026/9/24〜11/30確認）'
+};
+const ICONS = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6.2h-5V21h-5a1 1 0 0 1-1-1z"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10.8" cy="10.8" r="6.4"/><path d="m15.7 15.7 4.5 4.5"/></svg>',
+  store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.2h16l-1.2-4.7H5.2z"/><path d="M5 9.2V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.2"/><path d="M9.3 21v-6h5.4v6"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2S4.4 15.6 4.4 10.7A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7.6 2.5c0 4.9-7.6 9.5-7.6 9.5z"/></svg>',
+  receipt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>'
+};
+const THEME_BAR = {pokeca:'#7d2118', onepiece:'#12325a', weiss:'#33204f'};
+
+/* ---------------- storage ---------------- */
+function load(k, fb){ try{ const v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; }catch(e){ return fb; } }
+function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function normalizeFavs(raw){
+  const out = {pokeca:[],onepiece:[],weiss:[]};
+  if(Array.isArray(raw)) out.pokeca = raw.slice();
+  else if(raw && typeof raw === 'object') GAME_KEYS.forEach(k => { if(Array.isArray(raw[k])) out[k] = raw[k].slice(); });
+  GAME_KEYS.forEach(k => { out[k] = out[k].filter(id => GAMES[k].cards.some(c => c.id === id)); });
+  return out;
+}
+function normalizeEst(raw){
+  const out = {};
+  GAME_KEYS.forEach(k => { out[k] = {}; });
+  if(raw && typeof raw === 'object' && !Array.isArray(raw)){
+    GAME_KEYS.forEach(k => {
+      const src = raw[k];
+      if(!src || typeof src !== 'object') return;
+      Object.keys(src).forEach(id => {
+        const n = Number(src[id]);
+        if(n > 0 && GAMES[k].cards.some(c => c.id === id)) out[k][id] = Math.min(99, Math.floor(n));
+      });
+    });
+  }
+  return out;
+}
+function savedAreaFor(key){
+  const m = load(STORE_KEYS.area, {});
+  const a = m && m[key];
+  return AREAS.some(x => x.id === a) ? a : 'all';
+}
+function persistArea(){ const m = load(STORE_KEYS.area, {}); m[state.game] = state.area; save(STORE_KEYS.area, m); }
+
+/* ---------------- state ---------------- */
+const savedGame = load(STORE_KEYS.game, 'pokeca');
+const state = {
+  game: GAMES[savedGame] ? savedGame : 'pokeca',
+  area: 'all', view:'home', q:'', chip:'all', price:'all', set:null,
+  favs: normalizeFavs(load(STORE_KEYS.favs, null)),
+  est: normalizeEst(load(STORE_KEYS.est, null)),
+  sheetCard:null, sheetShop:null, lastFocus:null, toastTimer:null
+};
+state.area = savedAreaFor(state.game);
+
+/* ---------------- helpers ---------------- */
+const g = () => GAMES[state.game];
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => '¥' + Number(n).toLocaleString('ja-JP');
+function fmtShort(n){
+  if(n == null) return '—';
+  if(n >= 100000000) return (n/100000000).toLocaleString('ja-JP',{maximumFractionDigits:2}) + '億円';
+  if(n >= 10000) return (n/10000).toLocaleString('ja-JP',{maximumFractionDigits:1}) + '万円';
+  return fmt(n);
+}
+const dkey = d => { const p = String(d||'').split('/').map(Number); return (p[0]||0)*100 + (p[1]||0); };
+const byPrice = (a,b) => b.price - a.price || dkey(b.d) - dkey(a.d);
+const areaLabel = a => (AREAS.find(x => x.id === a) || {}).label || '';
+const areaLabelLong = a => a === 'osu' ? '大須・名駅' : a === 'okinawa' ? '沖縄' : a === 'hokkaido' ? '北海道' : a === 'net' ? 'ネット' : 'すべて';
+const shopById = id => g().shops.find(s => s.id === id) || null;
+const cardById = id => g().cards.find(c => c.id === id) || null;
+const shopLabel = s => s.chain ? s.name.split(/[\s（]/)[0] : s.short;
+const shopsIn = area => g().shops.filter(s => area === 'all' || s.area === area);
+function shopKey(s){ return s.chain || s.id; }
+
+function offerFor(card, shop){
+  if(!card || !shop) return null;
+  return (card.offers || []).filter(o => o.shop === shop.id || (shop.chain && o.shop === shop.chain)).sort(byPrice)[0] || null;
+}
+function sellFor(card, shop){
+  if(!card || !shop) return null;
+  return (card.sells || []).filter(o => o.shop === shop.id || (shop.chain && o.shop === shop.chain)).sort(byPrice)[0] || null;
+}
+function groupsFor(card, area){
+  const map = new Map();
+  for(const shop of shopsIn(area)){
+    const off = offerFor(card, shop);
+    if(!off) continue;
+    const k = shopKey(shop);
+    if(!map.has(k)) map.set(k, {shop, price:off.price, d:off.d, areas:[shop.area]});
+    else { const row = map.get(k); if(!row.areas.includes(shop.area)) row.areas.push(shop.area); }
+  }
+  return [...map.values()].sort(byPrice);
+}
+function sellGroups(card, area){
+  const map = new Map();
+  for(const shop of shopsIn(area)){
+    const off = sellFor(card, shop);
+    if(!off) continue;
+    const k = shopKey(shop);
+    if(!map.has(k)) map.set(k, {shop, price:off.price, d:off.d, areas:[shop.area]});
+    else { const row = map.get(k); if(!row.areas.includes(shop.area)) row.areas.push(shop.area); }
+  }
+  return [...map.values()].sort((a,b) => a.price - b.price);
+}
+const bestOffer = (card, area) => groupsFor(card, area)[0] || null;
+
+function priceInfo(card, area){
+  const b = bestOffer(card, area);
+  if(b) return {price:b.price, shop:shopLabel(b.shop), d:b.d, kind:'buy'};
+  if(area !== 'all') return null;
+  if(card.market) return {price:card.market.price, shop:'参考相場', d:card.market.d, kind:'ref'};
+  if(card.marketSell) return {price:card.marketSell.price, shop:'販売相場', d:card.marketSell.d, kind:'sell'};
+  if(card.psa10) return {price:card.psa10.price, shop:'PSA10', d:card.psa10.d, kind:'psa'};
+  return null;
+}
+const priceValue = c => { const p = priceInfo(c, 'all'); return p ? p.price : null; };
+function inPriceRange(c){
+  const opt = PRICE_OPTS.find(p => p.id === state.price);
+  if(!opt || opt.id === 'all') return true;
+  const v = priceValue(c);
+  if(v == null) return false;
+  if(opt.max != null && v > opt.max) return false;
+  if(opt.min != null && v < opt.min) return false;
+  return true;
+}
+function pricedCount(gm){ return gm.cards.filter(c => (c.offers && c.offers.length) || c.marketSell || c.market || c.psa10).length; }
+function maxPrice(gm){
+  let max = 0;
+  gm.cards.forEach(c => { const p = priceInfo(c, 'all'); if(p && p.price > max) max = p.price; });
+  return max;
+}
+function cardsForSet(set){
+  if(!set) return [];
+  const needle = String(set.match || set.code || '').toUpperCase();
+  return g().cards.filter(c => ((c.pack || '') + ' ' + (c.num || '') + ' ' + (c.set || '')).toUpperCase().includes(needle));
+}
+function topBuys(area, limit){
+  return g().cards.map(c => ({c, b:bestOffer(c, area)}))
+    .filter(x => x.b && inPriceRange(x.c))
+    .sort((a,b) => b.b.price - a.b.price || dkey(b.b.d) - dkey(a.b.d))
+    .slice(0, limit || 99);
+}
+function spreadRows(area){
+  return g().cards.map(c => {
+    const gs = groupsFor(c, area);
+    return {c, gs, diff: gs.length > 1 ? gs[0].price - gs[gs.length-1].price : 0};
+  }).filter(x => x.diff > 0 && inPriceRange(x.c)).sort((a,b) => b.diff - a.diff);
+}
+function sayaRows(area){
+  return g().cards.map(c => {
+    const buys = groupsFor(c, area);
+    const sells = sellGroups(c, area).map(x => ({...x, label:shopLabel(x.shop)}));
+    if(c.marketSell) sells.push({shop:null, price:c.marketSell.price, d:c.marketSell.d, label:'市況最安'});
+    if(!buys.length || !sells.length) return null;
+    const buy = buys[0];
+    const sell = sells.sort((a,b) => a.price - b.price)[0];
+    return {c, buy, sell, diff: buy.price - sell.price};
+  }).filter(x => x && x.diff > 0).sort((a,b) => b.diff - a.diff);
+}
+function boxBest(b, area){
+  const offs = (b.offers || []).map(o => ({...o, shop:shopById(o.shop)}))
+    .filter(o => o.shop && (area === 'all' || o.shop.area === area))
+    .sort(byPrice);
+  if(offs.length) return {price:offs[0].price, d:offs[0].d, shop:offs[0].shop, kind:'buy'};
+  if(b.market) return {price:b.market.price, d:b.market.d, shop:null, kind:'market'};
+  if(b.peak) return {price:b.peak.price, d:b.peak.d, shop:null, kind:'peak'};
+  return null;
+}
+function estQty(){ const e = state.est[state.game] || {}; return Object.values(e).reduce((a,n) => a+n, 0); }
+function favCount(){ return (state.favs[state.game] || []).length; }
+
+/* ---------------- chrome ---------------- */
+function applyChrome(){
+  document.body.dataset.game = state.game;
+  const label = g().label;
+  document.title = label + '｜トレカ買取ナビ（3タイトル統合）';
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if(meta) meta.setAttribute('content', THEME_BAR[state.game] || '#7d2118');
+  const lbl = document.getElementById('gameBtnLabel');
+  if(lbl) lbl.textContent = label;
+  const btn = document.getElementById('gameBtn');
+  if(btn) btn.setAttribute('aria-label', 'トレカを切り替え（現在: ' + label + '）');
+}
+function areaPillsHTML(){
+  return AREAS.map(a => {
+    const n = a.id === 'all' ? g().shops.length : g().shops.filter(s => s.area === a.id).length;
+    return '<button class="area-pill" data-act="area" data-area="' + a.id + '" aria-pressed="' + (state.area === a.id) + '">'
+      + esc(a.label) + '<span class="cnt">' + n + '</span></button>';
+  }).join('');
+}
+function tabbarHTML(){
+  const tabs = [
+    ['home','ホーム',ICONS.home],
+    ['search','さがす',ICONS.search],
+    ['stores','店舗',ICONS.store],
+    ['favs','お気に入り',ICONS.heart],
+    ['estimate','見積もり',ICONS.receipt]
+  ];
+  return tabs.map(([view,label,icon]) => {
+    let badge = '';
+    if(view === 'favs' && favCount()) badge = '<span class="tbadge">' + favCount() + '</span>';
+    if(view === 'estimate' && estQty()) badge = '<span class="tbadge">' + estQty() + '</span>';
+    const cur = state.view === view || (view === 'home' && state.view === 'home');
+    return '<button class="tab" data-act="nav" data-view="' + view + '"' + (cur ? ' aria-current="page"' : '') + '>'
+      + icon + '<span>' + label + '</span>' + badge + '</button>';
+  }).join('');
+}
+function updateTabbar(){ document.getElementById('tabbar').innerHTML = tabbarHTML(); }
+
+/* ---------------- shared UI pieces ---------------- */
+function searchBarHTML(compact){
+  return '<form class="searchbar" data-search-form role="search">'
+    + '<label class="field">' + ICONS.search
+    + '<input type="search" data-search-input value="' + esc(state.q) + '" placeholder="カード名・型番・収録弾で検索" aria-label="カードを検索" autocomplete="off" enterkeyhint="search">'
+    + '<button type="button" class="clr" data-act="q-clear" aria-label="検索をクリア">×</button>'
+    + '</label>'
+    + '<button class="go" type="submit">検索</button>'
+    + '</form>';
+}
+function setChipsHTML(){
+  return '<div class="chips" aria-label="収録弾">' + g().sets.map(s => {
+    const n = cardsForSet(s).length;
+    const pressed = state.set === s.match;
+    return '<button class="chip" data-act="set" data-set="' + esc(s.match) + '" aria-pressed="' + pressed + '">'
+      + esc(s.name) + '<span class="n">' + (s.release ? '’' + s.release.slice(2,4) : '') + '</span></button>';
+  }).join('') + '</div>';
+}
+function priceBarHTML(){
+  return '<div class="pricebar" aria-label="価格帯">' + PRICE_OPTS.map(p =>
+    '<button class="ppill" data-act="price" data-price="' + p.id + '" aria-pressed="' + (state.price === p.id) + '">' + esc(p.label) + '</button>'
+  ).join('') + '</div>';
+}
+function sectionHead(title, sub, view, moreLabel){
+  return '<div class="sec-head"><h2>' + title + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</h2>'
+    + (view ? '<button class="more" data-act="nav" data-view="' + view + '">' + esc(moreLabel || 'もっと見る') + ' ›</button>' : '')
+    + '</div>';
+}
+function priceCell(c, area, hideShop){
+  const p = priceInfo(c, area);
+  if(!p) return '<span class="price"><b class="dash">—</b><small>このエリアでは未確認</small></span>';
+  const sub = hideShop ? (p.d || '') : (esc(p.shop) + (p.d ? '・' + esc(p.d) : ''));
+  return '<span class="price"><b>' + fmt(p.price) + '</b><small>' + sub + '</small></span>';
+}
+function cardRow(c, i, area, opts){
+  opts = opts || {};
+  const rank = opts.rank === false ? ''
+    : '<span class="rank' + (i < 3 ? ' r' + (i+1) : '') + '">' + (i+1) + '</span>';
+  return '<div class="row"><button class="row-main' + (opts.rank === false ? ' no-rank' : '') + '" data-card="' + esc(c.id) + '" aria-label="' + esc(c.name + ' ' + c.num) + ' の詳細">'
+    + rank
+    + '<span class="cbody"><span class="cname">' + esc(c.name) + '</span><span class="cmeta">' + esc(c.num) + ' · ' + esc(c.pack) + '</span></span>'
+    + priceCell(c, area, opts.hideShop)
+    + '</button></div>';
+}
+function topListHTML(area, limit){
+  const rows = topBuys(area, limit);
+  if(!rows.length) return emptyHTML('この条件の価格はまだありません', '価格帯を「すべての価格」に戻すか、エリアを「すべて」に切り替えてください。');
+  return '<div class="list">' + rows.map((x,i) => cardRow(x.c, i, area)).join('') + '</div>';
+}
+function spreadListHTML(area, limit){
+  const rows = spreadRows(area).slice(0, limit || 99);
+  if(!rows.length) return emptyHTML('店舗間の差はまだ出ていません', '同じカードで2店以上の買取価格が確認できたときに表示されます。');
+  return '<div class="list">' + rows.map((x,i) =>
+    '<div class="row"><button class="row-main" data-card="' + esc(x.c.id) + '">'
+    + '<span class="rank' + (i < 3 ? ' r' + (i+1) : '') + '">' + (i+1) + '</span>'
+    + '<span class="cbody"><span class="cname">' + esc(x.c.name) + '</span><span class="cmeta">' + esc(x.c.num) + ' · 最高 ' + fmt(x.gs[0].price) + '／最安 ' + fmt(x.gs[x.gs.length-1].price) + '</span></span>'
+    + '<span class="price"><b class="diff">+' + fmt(x.diff).replace('¥','¥') + '</b><small>店舗差</small></span>'
+    + '</button></div>'
+  ).join('') + '</div>';
+}
+function boxListHTML(area, limit){
+  const rows = g().boxes.map(b => ({b, best:boxBest(b, area)}))
+    .filter(x => x.best).sort((a,b) => b.best.price - a.best.price).slice(0, limit || 99);
+  if(!rows.length) return emptyHTML('BOX価格はまだありません', 'このエリアで確認できたBOX買取・相場がありません。');
+  return '<div class="list">' + rows.map((x,i) =>
+    '<div class="row"><button class="row-main" data-box="' + esc(x.b.id) + '">'
+    + '<span class="rank' + (i < 3 ? ' r' + (i+1) : '') + '">' + (i+1) + '</span>'
+    + '<span class="cbody"><span class="cname">' + esc(x.b.name) + ' <span style="font-weight:600;color:var(--muted);font-size:9px">' + esc(x.b.code) + '</span></span>'
+    + '<span class="cmeta">' + (x.b.msrp ? '定価 ' + fmt(x.b.msrp) + ' · ' : '') + (x.best.kind === 'buy' ? '未開封BOX買取' : '販売相場') + '</span></span>'
+    + '<span class="price"><b>' + fmt(x.best.price) + '</b><small>' + esc(x.best.shop ? shopLabel(x.best.shop) : (x.best.kind === 'market' ? '販売相場（全国）' : '参考')) + '・' + esc(x.best.d) + '</small></span>'
+    + '</button></div>'
+  ).join('') + '</div>';
+}
+function emptyHTML(title, text, icon){
+  return '<div class="empty"><span class="e-icon" aria-hidden="true">' + (icon || '🗂') + '</span><b>' + esc(title) + '</b>' + esc(text) + '</div>';
+}
+
+/* ---------------- views ---------------- */
+function viewHome(){
+  const gm = g(), area = state.area;
+  const shops = shopsIn(area);
+  const priced = gm.cards.filter(c => priceInfo(c, area));
+  const tops = topBuys(area, 1);
+  const latestSet = gm.sets[0];
+  const latestTop = latestSet ? (() => {
+    const rows = cardsForSet(latestSet).map(c => ({c, b:bestOffer(c, area)})).filter(x => x.b).sort((a,b) => b.b.price - a.b.price);
+    return rows[0] || null;
+  })() : null;
+  const pick = latestTop || (tops[0] ? {c:tops[0].c, b:tops[0].b} : null);
+  const max = priced.reduce((m,c) => { const b = bestOffer(c, area); return b && b.price > m ? b.price : m; }, 0);
+  const latest = latestSet;
+  const latestCards = cardsForSet(latest).map(c => ({c, b:bestOffer(c, area)})).filter(x => x.b).sort((a,b) => b.b.price - a.b.price).slice(0, 8);
+  const notices = gm.notices.filter(n => area === 'all' || n.area === area).slice(0, 4);
+  const stripShops = (() => {
+    const seen = new Set(), out = [];
+    shops.map(s => ({s, n: gm.cards.filter(c => offerFor(c, s)).length}))
+      .sort((a,b) => b.n - a.n).forEach(x => { const k = shopKey(x.s); if(!seen.has(k)){ seen.add(k); out.push(x); } });
+    return out.slice(0, 10);
+  })();
+  const psaRows = gm.cards.filter(c => c.psa10 && inPriceRange(c)).sort((a,b) => b.psa10.price - a.psa10.price);
+
+  let html = '<section class="hero">'
+    + '<div class="hero-kicker"><span>3タイトル統合 ／ ' + esc(DATA.updated.replace(/-/g,'.')) + '</span><span class="hero-chip">' + esc(gm.full) + '</span></div>'
+    + '<h1>' + esc(gm.label) + ' 買取・販売ナビ</h1>'
+    + '<p class="hero-lead">' + esc(gm.lead) + '</p>'
+    + '<div class="hero-stats">'
+      + '<div class="hero-stat"><b>' + shops.length + '</b><span>店舗（' + esc(areaLabel(area)) + '）</span></div>'
+      + '<div class="hero-stat"><b>' + priced.length + '</b><span>価格がつくカード</span></div>'
+      + '<div class="hero-stat"><b>' + (max ? fmtShort(max) : '—') + '</b><span>最高買取</span></div>'
+    + '</div>';
+  if(pick){
+    html += '<button class="hero-pick" data-card="' + esc(pick.c.id) + '" aria-label="' + esc(pick.c.name) + ' の詳細">'
+      + '<span class="hp-body"><span class="hp-tag">' + (latestTop ? '最新弾イチオシ' : '今日のイチオシ') + '</span>'
+      + '<span class="hp-name">' + esc(pick.c.name) + '</span><span class="hp-meta">' + esc(pick.c.num) + ' · ' + esc(pick.c.pack) + '</span></span>'
+      + '<span class="hp-price"><b>' + fmt(pick.b.price) + '</b><small>' + esc(shopLabel(pick.b.shop)) + '・' + esc(pick.b.d) + '</small></span>'
+      + '</button>';
+  } else {
+    html += '<div class="hero-pick" style="display:block;font-size:10px;color:var(--muted)">このエリアで確認できた買取価格はまだありません。エリアを「すべて」にすると表示されます。</div>';
+  }
+  html += '</section>';
+
+  html += '<div class="disclaimer"><span class="di">※</span><span>価格は各店の公開買取表・相場データをもとにしています。実際の買取額は状態・在庫・枚数上限により変動します</span></div>';
+  html += searchBarHTML();
+  html += setChipsHTML();
+  html += '<div class="quick">'
+    + '<button data-act="nav" data-view="gap"><span class="qi">📊</span><span class="ql">差がある順</span></button>'
+    + '<button data-act="nav" data-view="box"><span class="qi">📦</span><span class="ql">BOX</span></button>'
+    + '<button data-act="nav" data-view="psa"><span class="qi">🏅</span><span class="ql">PSA10</span></button>'
+    + '<button data-act="nav" data-view="saya"><span class="qi">🔁</span><span class="ql">サヤ取り</span></button>'
+    + '<button data-act="nav" data-view="guarantee"><span class="qi">🛡️</span><span class="ql">最低保証</span></button>'
+    + '<button data-act="nav" data-view="stores"><span class="qi">🏬</span><span class="ql">店舗一覧</span></button>'
+    + '<button data-act="nav" data-view="favs"><span class="qi">❤️</span><span class="ql">お気に入り</span></button>'
+    + '<button data-act="nav" data-view="estimate"><span class="qi">🧾</span><span class="ql">見積もり</span></button>'
+    + '</div>';
+
+  html += '<section class="section">' + sectionHead('店舗から見る <span class="tag">' + shops.length + '店</span>', 'タップで店舗の価格一覧', 'stores', '店舗一覧') + '<div class="strip">'
+    + stripShops.map(x => '<button class="shop-card" data-shop="' + esc(x.s.id) + '">'
+        + '<span class="sc-area">' + esc(areaLabelLong(x.s.area)) + '</span>'
+        + '<span class="sc-name">' + esc(x.s.name) + '</span>'
+        + '<span class="sc-meta">' + (x.n ? x.n + '枚の価格を確認' : '価格は店頭で確認') + '</span>'
+        + '<span class="sc-link">価格を見る →</span>'
+      + '</button>').join('')
+    + '</div>' + priceBarHTML() + '</section>';
+
+  if(notices.length){
+    html += '<section class="section">' + sectionHead('店舗のお知らせ', esc(areaLabel(area)) + 'の最新情報') + '<div class="notices">'
+      + notices.map(n => { const s = shopById(n.shop); return '<div class="notice"><span class="nd">' + esc(n.d) + '</span><span class="nt"><b>' + esc(s ? shopLabel(s) : '') + '</b>' + esc(n.title) + '</span></div>'; }).join('')
+      + '</div></section>';
+  }
+
+  html += '<section class="section">' + sectionHead('価格差ランキング', '同じカードの店舗間差', 'gap', 'すべて見る') + spreadListHTML(area, 5) + '</section>';
+  html += '<section class="section">' + sectionHead('高額買取ランキング', esc(areaLabel(area)) + '・' + (PRICE_OPTS.find(p=>p.id===state.price)||{}).label, 'search', 'すべて見る') + topListHTML(area, 8) + '</section>';
+
+  if(latest){
+    html += '<section class="section"><div class="sec-head"><h2>最新弾 <span class="tag">' + esc(latest.code) + '</span><span class="sub">' + esc(latest.name) + (latest.release ? '・' + esc(latest.release) + '発売' : '') + '</span></h2>'
+      + '<button class="more" data-act="set" data-set="' + esc(latest.match) + '">この弾を見る ›</button></div><div class="mini-strip">'
+      + (latestCards.length ? latestCards.map(x => '<button class="mini" data-card="' + esc(x.c.id) + '">'
+          + '<span class="rs">' + esc(x.c.rs || 'CARD') + '</span>'
+          + '<span class="mn">' + esc(x.c.name) + '</span>'
+          + '<span class="mp">' + fmt(x.b.price) + '</span>'
+          + '<span class="ms">' + esc(shopLabel(x.b.shop)) + '・' + esc(x.b.d) + '</span>'
+        + '</button>').join('') : '<div class="empty" style="flex:1 0 100%">この弾の価格はまだ確認できていません。</div>')
+      + '</div></section>';
+  }
+
+  html += '<section class="section">' + sectionHead('BOX買取・相場', '未開封・シュリンク付き', 'box', 'すべて見る') + boxListHTML(area, 5) + '</section>';
+
+  if(psaRows.length){
+    html += '<section class="section">' + sectionHead('PSA10・鑑定品', '鑑定品の取引相場（店頭買取ではありません）', 'psa', 'すべて見る') + '<div class="list">'
+      + psaRows.slice(0,4).map((c,i) => '<div class="row"><button class="row-main" data-card="' + esc(c.id) + '">'
+          + '<span class="rank' + (i < 3 ? ' r' + (i+1) : '') + '">' + (i+1) + '</span>'
+          + '<span class="cbody"><span class="cname">' + esc(c.name) + '</span><span class="cmeta">' + esc(c.num) + ' · PSA10相場</span></span>'
+          + '<span class="price"><b>' + fmt(c.psa10.price) + '</b><small>' + esc(c.psa10.d) + '</small></span>'
+        + '</button></div>').join('')
+      + '</div></section>';
+  }
+
+  const saya = sayaRows(area);
+  html += '<section class="section">' + sectionHead('サヤ取り候補', '買取価格 − 販売価格', 'saya', 'すべて見る')
+    + (saya.length ? '<div class="list">' + saya.slice(0,3).map((x,i) => '<div class="row"><button class="row-main" data-card="' + esc(x.c.id) + '">'
+        + '<span class="rank' + (i < 3 ? ' r' + (i+1) : '') + '">' + (i+1) + '</span>'
+        + '<span class="cbody"><span class="cname">' + esc(x.c.name) + '</span><span class="cmeta two">販売 ' + fmt(x.sell.price) + '（' + esc(x.sell.label) + '・' + esc(x.sell.d) + '）で買う → 買取 ' + fmt(x.buy.price) + '（' + esc(shopLabel(x.buy.shop)) + '・' + esc(x.buy.d) + '）で売る</span></span>'
+        + '<span class="price"><b class="diff">+' + fmt(x.diff) + '</b><small>差額</small></span>'
+      + '</button></div>').join('') + '</div>'
+      : emptyHTML('差益の出る組み合わせはありません', '確認できた販売価格と買取価格では、手数料・送料を考えると差益が出ません。', '🔁'))
+    + '</section>';
+
+  if(gm.moves && gm.moves.length){
+    html += '<section class="section">' + sectionHead('値上がり・値下がり', '前週比・11/30時点') + '<div class="notices">'
+      + gm.moves.slice(0,6).map(m => '<div class="move"><span class="mv">' + esc(m.rs) + '</span><span class="mname">' + esc(m.name) + '</span><span class="mpct ' + (m.up ? 'up' : 'down') + '">' + esc(m.pct) + '</span></div>').join('')
+      + '</div></section>';
+  }
+
+  html += dataNoteHTML();
+  return html;
+}
+
+function viewSearch(){
+  return '<section class="section" style="margin-top:0">'
+    + '<div class="sec-head"><h2>カードをさがす<span class="sub">' + esc(g().label) + '・' + esc(areaLabel(state.area)) + '</span></h2>'
+    + '<button class="more" data-act="q-clear">クリア</button></div>'
+    + searchBarHTML()
+    + '<div class="chips" style="margin-top:6px" aria-label="絞り込み">'
+    + CHIPS[state.game].map(([id,label]) => '<button class="chip" data-act="chip" data-chip="' + id + '" aria-pressed="' + (state.chip === id) + '">' + esc(label) + '</button>').join('')
+    + '</div>'
+    + setChipsHTML()
+    + priceBarHTML()
+    + '<div id="resultCount" class="sec-head" style="margin:12px 2px 6px"><h2 id="resultCountText"></h2></div>'
+    + '<div id="searchResults"></div>'
+    + '</section>';
+}
+
+function viewStores(){
+  let html = '<section class="section" style="margin-top:0">' + sectionHead('店舗一覧 <span class="tag">' + shopsIn(state.area).length + '店</span>', '住所・営業時間・買取の特徴', null) + '</section>';
+  const groups = state.area === 'all' ? ['osu','okinawa','hokkaido','net'] : [state.area];
+  groups.forEach(area => {
+    const shops = g().shops.filter(s => s.area === area);
+    if(!shops.length) return;
+    html += '<section class="section"><div class="sec-head"><h2>' + esc(areaLabelLong(area)) + '<span class="sub">' + shops.length + '店</span></h2></div><div class="list">'
+      + shops.map(s => {
+          const n = g().cards.filter(c => offerFor(c, s)).length;
+          return '<div class="row"><button class="row-main" data-shop="' + esc(s.id) + '" style="grid-template-columns:minmax(0,1fr) auto">'
+            + '<span class="cbody"><span class="cname">' + esc(s.name) + '</span><span class="cmeta">' + esc(s.addr || s.hours || '') + '</span>'
+            + '<span class="cmeta" style="color:var(--a-dark)">' + (n ? n + '枚の価格を確認' : '価格は店頭で確認') + '</span></span>'
+            + '<span class="price"><b style="font-size:11px">詳細</b><small>›</small></span>'
+          + '</button></div>';
+        }).join('')
+      + '</div></section>';
+  });
+  return html;
+}
+
+function viewFavs(){
+  const ids = state.favs[state.game] || [];
+  const cards = ids.map(cardById).filter(Boolean);
+  let html = '<section class="section" style="margin-top:0">' + sectionHead('お気に入り <span class="tag">' + cards.length + '</span>', 'この端末に保存・' + g().label, null) + '</section>';
+  if(!cards.length){
+    return html + emptyHTML('お気に入りはまだありません', 'カード詳細の「お気に入り」を押すと、ここにたまります。', '♥');
+  }
+  html += '<div class="list">' + cards.map(c => '<div class="row" style="grid-template-columns:1fr auto">'
+    + '<button class="row-main no-rank" data-card="' + esc(c.id) + '">'
+      + '<span class="cbody"><span class="cname">' + esc(c.name) + '</span><span class="cmeta">' + esc(c.num) + ' · ' + esc(c.pack) + '</span></span>'
+      + priceCell(c, 'all') + '</button>'
+    + '<button class="xbtn" data-act="fav" data-id="' + esc(c.id) + '" aria-label="お気に入りから外す" style="margin:9px 8px">×</button>'
+    + '</div>').join('') + '</div>';
+  html += '<p class="sheet-note">価格は全エリアの最高買取です。店舗別の価格と確認日は、カード詳細で見られます。</p>';
+  return html;
+}
+
+function estEntries(){
+  const e = state.est[state.game] || {};
+  return Object.keys(e).map(id => ({c:cardById(id), n:e[id]})).filter(x => x.c && x.n > 0);
+}
+function estData(){
+  const entries = estEntries();
+  const totalCards = entries.reduce((a,x) => a + x.n, 0);
+  const bestPerCard = entries.reduce((a,x) => { const b = bestOffer(x.c, 'all'); return a + (b ? b.price * x.n : 0); }, 0);
+  const seen = new Set(), shops = [];
+  shopsIn(state.area).forEach(s => { const k = shopKey(s); if(!seen.has(k)){ seen.add(k); shops.push(s); } });
+  const rows = shops.map(s => {
+    let sum = 0, covered = 0;
+    entries.forEach(e => { const off = offerFor(e.c, s); if(off){ sum += off.price * e.n; covered += e.n; } });
+    return {shop:s, sum, covered};
+  }).filter(r => r.covered > 0).sort((a,b) => b.sum - a.sum);
+  return {entries, totalCards, bestPerCard, rows};
+}
+function viewEstimate(){
+  const {entries, totalCards, bestPerCard, rows} = estData();
+  let html = '<section class="section" style="margin-top:0">' + sectionHead('見積もり <span class="tag">' + totalCards + '枚</span>', esc(areaLabel(state.area)) + 'の店で計算・店を分けた場合', null) + '</section>';
+  if(!entries.length){
+    return html + emptyHTML('見積もりは空です', 'カード詳細の「見積もりに追加」で、売る枚数を入れて合計を比べられます。', '🧾');
+  }
+  html += '<div class="list">' + entries.map(x => {
+    const unit = bestOffer(x.c, 'all');
+    return '<div class="est-row"><div><div class="est-name">' + esc(x.c.name) + '</div><div class="est-sub">' + esc(x.c.num) + ' · 最高 ' + (unit ? fmt(unit.price) + '（' + esc(shopLabel(unit.shop)) + '）' : '未確認') + '</div></div>'
+      + '<div class="est-side"><div class="qty"><button data-act="qty" data-id="' + esc(x.c.id) + '" data-delta="-1" aria-label="1枚減らす">−</button><span>' + x.n + '</span><button data-act="qty" data-id="' + esc(x.c.id) + '" data-delta="1" aria-label="1枚増やす">＋</button></div>'
+      + '<div class="est-line">' + (unit ? '<b>' + fmt(unit.price * x.n) + '</b>' : '<b>—</b>') + '<button data-act="est-remove" data-id="' + esc(x.c.id) + '" style="font-size:8.5px;color:var(--muted);margin-top:2px">削除</button></div></div></div>';
+  }).join('') + '</div>';
+
+  html += '<div class="totals"><div class="tot-row"><span>合計枚数</span><b>' + totalCards + '枚</b></div>'
+    + '<div class="tot-row"><span>カードごとに一番高い店で売る</span><b>' + fmt(bestPerCard) + '</b></div>'
+    + (rows.length ? '<div class="tot-row big"><span>1店にまとめる（' + esc(shopLabel(rows[0].shop)) + '）</span><b>' + fmt(rows[0].sum) + '</b></div>'
+      + '<div class="tot-row"><span>店を分けたときとの差</span><b class="' + (bestPerCard - rows[0].sum > 0 ? 'good' : '') + '">' + (bestPerCard - rows[0].sum > 0 ? '+' : '') + fmt(bestPerCard - rows[0].sum) + '</b></div>'
+      + '<div class="tot-row"><span>1店でカバーできる枚数</span><b>' + rows[0].covered + ' / ' + totalCards + '枚</b></div>'
+      : '<div class="tot-row"><span>店舗合計</span><b>—</b></div>')
+    + (rows.length ? '' : '<p class="sheet-note">' + esc(areaLabel(state.area)) + 'の店では、この見積もりのカードの買取価格を確認できていません。下のボタンで全エリアに切り替えられます。</p>')
+    + '</div>';
+  if(state.area !== 'all'){
+    html += '<button class="btn sm" data-act="area-all" style="width:100%;margin-top:8px">すべてのエリアで計算する</button>';
+  }
+
+  if(rows.length){
+    html += '<section class="section">' + sectionHead('店舗ごとの買取合計', esc(areaLabel(state.area)) + '・上位5店') + '<div class="totals">'
+      + rows.slice(0,5).map((r,i) => '<div class="shop-tot"><span>' + (i+1) + '. ' + esc(shopLabel(r.shop)) + ' <small style="color:var(--muted)">' + r.covered + '/' + totalCards + '枚</small></span><b>' + fmt(r.sum) + '</b></div>').join('')
+      + '</div><p class="sheet-note">同じチェーンの店舗は共通価格のため1店にまとめています。価格のないカードは合計に入りません。</p></section>';
+  }
+  html += '<button class="btn" data-act="est-clear" style="width:100%;margin-top:12px;color:var(--muted)">見積もりをクリア</button>';
+  return html;
+}
+
+function viewBox(){
+  let html = '<section class="section" style="margin-top:0">' + sectionHead('BOX買取・相場', esc(areaLabel(state.area)) + '・未開封/シュリンク付き', null) + '</section>' + boxListHTML(state.area, 99);
+  html += '<p class="sheet-note">' + (state.game === 'weiss' ? 'ヴァイスは未開封BOXの「販売相場」です。買取価格は各店の買取表で確認してください。' : '未開封・シュリンク付き前提の公開買取価格です。BOXの状態で減額されます。') + (state.area !== 'net' && state.area !== 'all' ? ' このエリアにBOX買取の店がない場合は、販売相場（全国）を表示しています。' : '') + '</p>';
+  return html;
+}
+function viewPsa(){
+  const rows = g().cards.filter(c => c.psa10 && inPriceRange(c)).sort((a,b) => b.psa10.price - a.psa10.price);
+  let html = '<section class="section" style="margin-top:0">' + sectionHead('PSA10・鑑定品 <span class="tag">' + rows.length + '</span>', '鑑定品の取引相場（店頭買取価格ではありません）', null) + '</section>';
+  if(!rows.length) return html + emptyHTML('PSA10の相場はまだありません', 'このタイトル・価格帯で確認できた鑑定品相場がありません。', '🏅');
+  html += '<div class="list">' + rows.map((c,i) => '<div class="row"><button class="row-main" data-card="' + esc(c.id) + '">'
+    + '<span class="rank' + (i < 3 ? ' r' + (i+1) : '') + '">' + (i+1) + '</span>'
+    + '<span class="cbody"><span class="cname">' + esc(c.name) + '</span><span class="cmeta">' + esc(c.num) + ' · ' + esc(c.pack) + '</span></span>'
+    + '<span class="price"><b>' + fmt(c.psa10.price) + '</b><small>' + esc(c.psa10.d) + '</small></span>'
+  + '</button></div>').join('') + '</div>';
+  html += '<p class="sheet-note">PSA10は鑑定品の取引相場・参考価格です。店頭買取では状態・在庫で変わります。</p>';
+  return html;
+}
+function viewGap(){
+  let html = '<section class="section" style="margin-top:0">' + sectionHead('差がある順', '同じカードの店舗間買取差', null) + '</section>' + spreadListHTML(state.area, 99);
+  const saya = sayaRows(state.area);
+  html += '<section class="section">' + sectionHead('サヤ取り候補', '買取価格 − 販売価格', 'saya', 'サヤ取り') + '</section>';
+  html += saya.length ? '<div class="list">' + saya.map((x,i) => '<div class="row"><button class="row-main" data-card="' + esc(x.c.id) + '">'
+    + '<span class="rank' + (i < 3 ? ' r' + (i+1) : '') + '">' + (i+1) + '</span>'
+    + '<span class="cbody"><span class="cname">' + esc(x.c.name) + '</span><span class="cmeta">買取 ' + fmt(x.buy.price) + ' / 販売 ' + fmt(x.sell.price) + '</span></span>'
+    + '<span class="price"><b class="diff">+' + fmt(x.diff) + '</b><small>差額</small></span></button></div>').join('') + '</div>'
+    : emptyHTML('差益の出る組み合わせはありません', '販売価格と買取価格の差が、送料・手数料を上回る組み合わせは確認できていません。', '🔁');
+  return html;
+}
+function viewSaya(){
+  const rows = sayaRows(state.area);
+  let html = '<section class="section" style="margin-top:0">' + sectionHead('サヤ取り候補', '買取価格 − 販売価格（送料・手数料前）', null) + '</section>';
+  if(!rows.length){
+    return html + emptyHTML('差益の出る組み合わせはありません', '確認できた販売価格と買取価格では、送料・手数料を考えると差益が出ません。価格は日々変動するため、店頭で再確認してください。', '🔁');
+  }
+  html += '<div class="list">' + rows.map((x,i) => '<div class="row"><button class="row-main" data-card="' + esc(x.c.id) + '">'
+    + '<span class="rank' + (i < 3 ? ' r' + (i+1) : '') + '">' + (i+1) + '</span>'
+    + '<span class="cbody"><span class="cname">' + esc(x.c.name) + '</span><span class="cmeta two">販売 ' + fmt(x.sell.price) + '（' + esc(x.sell.label) + '・' + esc(x.sell.d) + '）で買う → 買取 ' + fmt(x.buy.price) + '（' + esc(shopLabel(x.buy.shop)) + '・' + esc(x.buy.d) + '）で売る</span></span>'
+    + '<span class="price"><b class="diff">+' + fmt(x.diff) + '</b><small>差額</small></span></button></div>').join('') + '</div>';
+  html += '<p class="sheet-note">買取価格で仕入れて販売価格で売る想定の参考値です。在庫・状態・送料・手数料・買取上限で成立しない場合があります。日付の古い価格も含むため、カード詳細で確認日を確かめてください。</p>';
+  return html;
+}
+function viewGuarantee(){
+  const shops = g().shops.filter(s => (s.tags || []).some(t => /保証/.test(t)) || /保証/.test(s.note || ''));
+  let html = '<section class="section" style="margin-top:0">' + sectionHead('最低保証・保証買取 <span class="tag">' + shops.length + '店</span>', 'キズ有・未開封BOXの保証買取', null) + '</section>';
+  if(!shops.length) return html + htmlEmptyGuarantee();
+  html += '<div class="list">' + shops.map(s => '<div class="row"><button class="row-main" data-shop="' + esc(s.id) + '" style="grid-template-columns:minmax(0,1fr) auto">'
+    + '<span class="cbody"><span class="cname">' + esc(s.name) + '</span><span class="cmeta">' + esc((s.tags||[]).join('・')) + '</span><span class="cmeta">' + esc(s.note) + '</span></span>'
+    + '<span class="price"><b style="font-size:10.5px">' + esc(areaLabelLong(s.area)) + '</b><small>›</small></span></button></div>').join('') + '</div>';
+  html += '<p class="sheet-note">保証買取は状態基準・上限枚数・期間が店ごとに異なります。持ち込み前に店舗X・店頭で条件を確認してください。</p>';
+  return html;
+}
+function htmlEmptyGuarantee(){
+  return emptyHTML('保証買取の情報はまだありません', 'このタイトルでは、キズ有保証・BOX保証の条件を確認できた店舗がありません。', '🛡');
+}
+
+function dataNoteHTML(){
+  return '<details class="data-note"><summary>データについて（' + esc(DATA.updated.replace(/-/g,'/')) + '時点）</summary>'
+    + '<p>価格は、店舗・買取比較サイトが公開している買取表・販売価格のうち、確認できたものだけを掲載しています。未確認の店舗×カードは「—」です。</p>'
+    + '<ul>'
+    + '<li>各価格に確認日を付けています（例: 11/30）。古い日付の価格も含まれます。</li>'
+    + '<li>チェーン共通の買取表は、同じチェーンの各店に同じ価格を反映しています。</li>'
+    + '<li>PSA10は鑑定品の取引相場で、店頭買取価格ではありません。</li>'
+    + '<li>BOXは未開封・シュリンク付き前提。状態で減額されます。</li>'
+    + '<li>' + (state.game === 'weiss' ? 'ヴァイスのBOXは販売相場です（買取価格ではありません）。' : '価格は日々変動します。売買前に各店の最新表・店頭査定を確認してください。') + '</li>'
+    + '</ul>'
+    + '<p>出典: ' + esc(SOURCES[state.game]) + '</p>'
+    + '</details>';
+}
+
+/* ---------------- sheet ---------------- */
+const modalRoot = document.getElementById('modalRoot');
+function openSheet(html, cls){
+  if(!modalRoot.classList.contains('open')) state.lastFocus = document.activeElement;
+  modalRoot.innerHTML = '<div class="backdrop" data-act="backdrop"></div><div class="sheet ' + (cls || '') + '" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">' + html + '</div>';
+  modalRoot.classList.add('open');
+  document.body.classList.add('sheet-open');
+  const gb = document.getElementById('gameBtn');
+  if(gb) gb.setAttribute('aria-expanded', 'true');
+  const first = modalRoot.querySelector('button, [href], input');
+  if(first) setTimeout(() => { try{ first.focus({preventScroll:true}); }catch(e){} }, 40);
+}
+function closeSheet(){
+  modalRoot.classList.remove('open');
+  modalRoot.innerHTML = '';
+  document.body.classList.remove('sheet-open');
+  state.sheetCard = null;
+  state.sheetShop = null;
+  const gb = document.getElementById('gameBtn');
+  if(gb) gb.setAttribute('aria-expanded', 'false');
+  if(state.lastFocus && state.lastFocus.focus){ try{ state.lastFocus.focus({preventScroll:true}); }catch(e){} }
+}
+function sheetHeadHTML(title, sub){
+  return '<div class="sheet-grab" aria-hidden="true"></div><div class="sheet-head"><div><h2 id="sheetTitle">' + esc(title) + '</h2>' + (sub ? '<span class="sub">' + esc(sub) + '</span>' : '') + '</div>'
+    + '<button class="xbtn" data-act="close" aria-label="閉じる">×</button></div>';
+}
+function openGameSheet(){
+  const opts = GAME_KEYS.map(key => {
+    const gm = GAMES[key], active = key === state.game;
+    const counts = ['osu','okinawa','hokkaido','net'].map(a => gm.shops.filter(s => s.area === a).length).join('・');
+    return '<button class="game-opt' + (active ? ' active' : '') + '" data-game-opt="' + key + '" aria-pressed="' + active + '">'
+      + '<span class="gm ' + key + '" aria-hidden="true">' + gm.mark + '</span>'
+      + '<span class="go-main"><span class="go-name">' + esc(gm.label) + (active ? '<span class="now">選択中</span>' : '') + '</span>'
+      + '<span class="go-full">' + esc(gm.full) + '</span>'
+      + '<span class="go-count">店舗 ' + gm.shops.length + ' <span>／</span> カード ' + pricedCount(gm) + '</span>'
+      + '<span class="go-count go-areas"><span>大須' + counts.split('・')[0] + '・沖縄' + counts.split('・')[1] + '・北海道' + counts.split('・')[2] + '・ネット' + counts.split('・')[3] + '</span></span></span>'
+      + '<span class="go-check" aria-hidden="true">✓</span>'
+      + '</button>';
+  }).join('');
+  openSheet(sheetHeadHTML('トレカをえらぶ', '3タイトルを切り替え・選択はこの端末に保存')
+    + '<div style="margin-top:8px">' + opts + '</div>'
+    + '<p class="sheet-note">切り替えると、エリア・価格・カード・店舗・最新弾がそのタイトルの内容に変わります。URLの #pokeca / #onepiece / #weiss も切り替わります。</p>',
+    'game-sheet');
+}
+function cardSheetHTML(c){
+  const area = state.area;
+  const areaBest = bestOffer(c, area);
+  const allBest = bestOffer(c, 'all');
+  const best = areaBest;
+  const groups = groupsFor(c, area);
+  const sells = sellGroups(c, area);
+  const fav = (state.favs[state.game] || []).includes(c.id);
+  const inEst = (state.est[state.game] || {})[c.id] || 0;
+  const covered = new Set();
+  shopsIn(area).forEach(s => { if(offerFor(c, s)) covered.add(s.id); });
+  const unpriced = shopsIn(area).length - covered.size;
+  let html = sheetHeadHTML('カード詳細', c.num + ' · ' + c.pack);
+  html += '<div class="card-top"><div style="min-width:0;flex:1"><span class="badge-rs">' + esc(c.rs || c.rarity || 'CARD') + '</span>'
+    + '<div class="card-title">' + esc(c.name) + '</div>'
+    + '<div class="card-sub"><span class="num">' + esc(c.num) + '</span> ' + esc(c.pack) + (c.rarity ? ' ／ ' + esc(c.rarity) : '') + '</div></div></div>';
+  if((c.tags || []).length) html += '<div class="tags">' + c.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div>';
+  if(best){
+    html += '<div class="best-banner"><div><div class="bb-label">最高買取（' + esc(areaLabel(area)) + '）</div><b>' + fmt(best.price) + '</b>'
+      + '<div class="bb-shop">' + esc(shopLabel(best.shop)) + '・' + esc(best.d) + ' 確認</div></div>'
+      + '<div class="bb-side"><small>見積もり</small><b>' + (inEst ? inEst + '枚' : '未追加') + '</b></div></div>';
+  } else if(priceInfo(c, area)){
+    const p = priceInfo(c, area);
+    html += '<div class="best-banner" style="display:block"><div class="bb-label">' + esc(areaLabel(area)) + 'の参考価格</div><b style="font-size:19px">' + fmt(p.price) + '</b>'
+      + '<div class="bb-shop">' + esc(p.shop) + (p.d ? '・' + esc(p.d) : '') + '（買取価格ではありません）</div></div>';
+  } else {
+    html += '<div class="best-banner" style="display:block"><div class="bb-label">' + esc(areaLabel(area)) + 'では未確認</div><b class="dash" style="font-size:18px">—</b>'
+      + '<div class="bb-shop">このエリアで確認できた買取価格がありません。'
+      + (allBest ? 'すべてのエリアでは ' + fmt(allBest.price) + '（' + esc(shopLabel(allBest.shop)) + '・' + esc(allBest.d) + '）。' : '')
+      + (area !== 'all' ? ' <button data-act="area-all" style="color:var(--a-dark);font-weight:800;text-decoration:underline;font-size:10px">すべてのエリアで見る</button>' : '') + '</div></div>';
+  }
+  html += '<div class="actions">'
+    + '<button id="btnFav" class="btn' + (fav ? ' faved' : '') + '" data-act="fav" data-id="' + esc(c.id) + '">' + (fav ? '♥ お気に入り済み' : '♡ お気に入り') + '</button>'
+    + '<button id="btnAdd" class="btn primary" data-act="add" data-id="' + esc(c.id) + '">🧾 見積もりに追加' + (inEst ? '（' + inEst + '）' : '') + '</button>'
+    + '</div>';
+
+  html += '<div class="detail-h">店舗別の買取価格 <small>' + groups.length + '件・' + esc(areaLabel(area)) + '</small></div>';
+  if(groups.length){
+    html += '<table class="tbl"><thead><tr><th>店舗</th><th style="text-align:right">買取</th><th style="text-align:right">確認日</th></tr></thead><tbody>'
+      + groups.map(x => '<tr><td class="shop">' + esc(x.shop.chain ? shopLabel(x.shop) : x.shop.short)
+          + '<em>' + (x.shop.chain ? 'チェーン共通' : esc(areaLabelLong(x.shop.area))) + (x.areas.length > 1 ? '（' + x.areas.map(areaLabel).join('・') + '）' : '') + '</em></td>'
+          + '<td class="p">' + fmt(x.price) + '</td><td class="dt">' + esc(x.d) + '</td></tr>').join('')
+      + '</tbody></table>';
+  } else {
+    html += '<div class="empty"><span class="e-icon">🏬</span><b>' + esc(areaLabel(area)) + 'の買取価格は未確認</b>'
+      + 'このエリアの店は、このカードの買取価格を公開していません。'
+      + (area !== 'all' ? '<br><button data-act="area-all" style="color:var(--a-dark);font-weight:800;text-decoration:underline;font-size:10px;margin-top:4px">すべてのエリアで見る</button>' : '')
+      + '</div>';
+  }
+  if(unpriced > 0) html += '<p class="sheet-note">ほか' + unpriced + '店は、このカードの価格を確認できていません（—）。売る前に店頭で査定を。</p>';
+
+  if(sells.length || c.marketSell){
+    html += '<div class="detail-h">販売価格 <small>買取ではありません・安い順</small></div><table class="tbl"><thead><tr><th>店舗</th><th style="text-align:right">販売</th><th style="text-align:right">確認日</th></tr></thead><tbody>';
+    if(c.marketSell) html += '<tr><td class="shop">市況最安<em>フリマ等の最安出品</em></td><td class="p">' + fmt(c.marketSell.price) + '</td><td class="dt">' + esc(c.marketSell.d) + '</td></tr>';
+    sells.forEach(x => { html += '<tr><td class="shop">' + esc(x.shop.chain ? shopLabel(x.shop) : x.shop.short) + '<em>' + (x.shop.chain ? 'チェーン共通' : esc(areaLabelLong(x.shop.area))) + '</em></td><td class="p">' + fmt(x.price) + '</td><td class="dt">' + esc(x.d) + '</td></tr>'; });
+    html += '</tbody></table>';
+  }
+
+  if(c.psa10){
+    html += '<div class="detail-h">PSA10・鑑定品</div><div class="psa-box"><div><b>' + fmt(c.psa10.price) + '</b><span>' + esc(c.psa10.d) + '時点' + (c.psa10.note ? '・' + esc(c.psa10.note) : '') + '</span></div></div>';
+  }
+  if(c.market && !best){
+    html += '<div class="detail-h">参考相場</div><div class="psa-box" style="background:#f7f3ea;border-color:#e8dfcd"><div><b style="color:#5b4a2a">' + fmt(c.market.price) + '</b><span>' + esc(c.market.d) + '時点の参考買取</span></div></div>';
+  }
+  if(c.note) html += '<div class="card-note">' + esc(c.note) + '</div>';
+  if(c.src) html += '<p class="src">出典: ' + esc(c.src) + '</p>';
+  return html;
+}
+function openCard(id){
+  const c = cardById(id);
+  if(!c) return;
+  state.sheetCard = id;
+  openSheet(cardSheetHTML(c), 'card-sheet');
+}
+function storeSheetHTML(s){
+  const cards = g().cards.map(c => ({c, o:offerFor(c, s)})).filter(x => x.o).sort((a,b) => b.o.price - a.o.price);
+  let html = sheetHeadHTML(s.name, areaLabelLong(s.area));
+  html += '<div class="tags">' + (s.tags || []).map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div>';
+  html += '<p class="shop-meta">'
+    + (s.addr ? '<span class="k">住所</span>' + esc(s.addr) + '<br>' : '')
+    + (s.hours ? '<span class="k">営業</span>' + esc(s.hours) + '<br>' : '')
+    + (s.tel ? '<span class="k">電話</span>' + esc(s.tel) + '<br>' : '')
+    + '</p>';
+  if(s.note) html += '<div class="card-note">' + esc(s.note) + '</div>';
+  html += '<div class="linkrow">'
+    + (s.tel ? '<a class="btn sm" href="tel:' + esc(s.tel.replace(/[^0-9+]/g,'')) + '">電話する</a>' : '')
+    + (s.url ? '<a class="btn sm" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">店舗サイト/X</a>' : '')
+    + '</div>';
+  html += '<div class="detail-h">この店の価格 <small>' + cards.length + '枚</small></div>';
+  if(cards.length){
+    html += '<div class="list">' + cards.slice(0, 14).map((x,i) => cardRow(x.c, i, s.area, {rank:false, hideShop:true})).join('') + '</div>';
+    if(cards.length > 14) html += '<p class="sheet-note">ほか' + (cards.length - 14) + '枚。カードを検索すると全件見られます。</p>';
+  } else {
+    html += emptyHTML('この店のカード価格は未確認', '買取表が画像のみ、またはカード単価が公開されていない店です。店頭で確認してください。', '🏬');
+  }
+  return html;
+}
+function openStore(id){
+  const s = shopById(id);
+  if(!s) return;
+  state.sheetShop = id;
+  openSheet(storeSheetHTML(s), 'store-sheet');
+}
+function boxSheetHTML(b){
+  let html = sheetHeadHTML(b.name, b.code + (b.release ? ' · ' + b.release + '発売' : ''));
+  if(b.msrp) html += '<p class="shop-meta"><span class="k">定価</span>' + fmt(b.msrp) + '</p>';
+  const offs = (b.offers || []).map(o => ({...o, shop:shopById(o.shop)})).filter(o => o.shop).sort(byPrice);
+  html += '<div class="detail-h">BOX買取 <small>未開封・シュリンク付き</small></div>';
+  if(offs.length){
+    html += '<table class="tbl"><thead><tr><th>店舗</th><th style="text-align:right">買取</th><th style="text-align:right">確認日</th></tr></thead><tbody>'
+      + offs.map(o => '<tr><td class="shop">' + esc(shopLabel(o.shop)) + '</td><td class="p">' + fmt(o.price) + '</td><td class="dt">' + esc(o.d) + '</td></tr>').join('') + '</tbody></table>';
+  } else html += '<div class="empty" style="padding:12px">買取価格はまだ確認できていません。</div>';
+  if(b.market){
+    html += '<div class="detail-h">販売相場</div><div class="psa-box" style="background:#f7f3ea;border-color:#e8dfcd"><div><b style="color:#5b4a2a">' + fmt(b.market.price) + '</b><span>' + esc(b.market.d) + '時点</span></div></div>';
+  }
+  if(b.peak){
+    html += '<div class="detail-h">参考</div><div class="psa-box" style="background:#f7f3ea;border-color:#e8dfcd"><div><b style="color:#5b4a2a">' + fmt(b.peak.price) + '</b><span>' + esc(b.peak.d) + '時点・' + esc(b.peak.src || '参考値') + '</span></div></div>';
+  }
+  if(b.note) html += '<div class="card-note">' + esc(b.note) + '</div>';
+  html += '<p class="sheet-note">BOXは未開封・シュリンク付き前提の価格です。状態（箱潰れ・シュリンク破れ）で減額されます。</p>';
+  return html;
+}
+function openBox(id){
+  const b = g().boxes.find(x => x.id === id);
+  if(!b) return;
+  openSheet(boxSheetHTML(b), 'box-sheet');
+}
+
+/* ---------------- actions ---------------- */
+function setArea(a){
+  state.area = a;
+  persistArea();
+  render();
+}
+function setPrice(p){ state.price = p; render(); }
+function setChip(c){ state.chip = c; render(); }
+function switchGame(key){
+  if(!GAMES[key] || key === state.game){ closeSheet(); return; }
+  state.game = key;
+  state.area = savedAreaFor(key);
+  state.q = ''; state.chip = 'all'; state.price = 'all'; state.set = null;
+  save(STORE_KEYS.game, key);
+  closeSheet();
+  applyChrome();
+  const target = '#' + key;
+  if(location.hash === target) render(); else location.hash = target;
+  toast(GAMES[key].label + 'に切り替えました');
+}
+function toggleFav(id){
+  const arr = state.favs[state.game] || (state.favs[state.game] = []);
+  const i = arr.indexOf(id);
+  if(i >= 0){ arr.splice(i,1); toast('お気に入りから外しました'); }
+  else { arr.push(id); toast('お気に入りに追加しました'); }
+  save(STORE_KEYS.favs, state.favs);
+  const btn = document.getElementById('btnFav');
+  if(btn){ const on = arr.includes(id); btn.classList.toggle('faved', on); btn.textContent = on ? '♥ お気に入り済み' : '♡ お気に入り'; }
+  updateTabbar();
+  if(state.view === 'favs') render();
+}
+function addEst(id){
+  const e = state.est[state.game] || (state.est[state.game] = {});
+  e[id] = Math.min(99, (e[id] || 0) + 1);
+  save(STORE_KEYS.est, state.est);
+  toast('見積もりに追加（' + e[id] + '枚）');
+  const btn = document.getElementById('btnAdd');
+  if(btn) btn.textContent = '🧾 見積もりに追加（' + e[id] + '）';
+  const side = document.querySelector('.best-banner .bb-side b');
+  if(side) side.textContent = e[id] + '枚';
+  updateTabbar();
+  if(state.view === 'estimate') render();
+}
+function setQty(id, delta){
+  const e = state.est[state.game] || {};
+  const n = (e[id] || 0) + delta;
+  if(n <= 0) delete e[id]; else e[id] = Math.min(99, n);
+  save(STORE_KEYS.est, state.est);
+  render();
+  updateTabbar();
+}
+function removeEst(id){
+  const e = state.est[state.game] || {};
+  delete e[id];
+  save(STORE_KEYS.est, state.est);
+  render();
+  updateTabbar();
+}
+function clearEst(){
+  state.est[state.game] = {};
+  save(STORE_KEYS.est, state.est);
+  render();
+  updateTabbar();
+  toast('見積もりをクリアしました');
+}
+function navigate(view, opts){
+  opts = opts || {};
+  if(!VIEWS.includes(view)) view = 'home';
+  if(view === 'home'){ state.q = ''; state.chip = 'all'; state.price = 'all'; state.set = null; }
+  if(view === 'search' && !opts.keepFilters){ state.q = ''; state.chip = 'all'; state.price = 'all'; state.set = null; }
+  if(view !== 'search') state.set = null;
+  if(view === 'search' && state.q === '' && state.chip === 'all' && state.price === 'all' && !state.set){
+    /* keep as is: show all cards */
+  }
+  const target = view === 'home' ? '#' + state.game : '#' + state.game + '/' + view;
+  if(location.hash === target){ state.view = view; render(); window.scrollTo(0,0); }
+  else location.hash = target;
+}
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(state.toastTimer);
+  state.toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+}
+function matchesChip(c){
+  const chip = state.chip;
+  if(chip === 'all') return true;
+  const p = priceValue(c) || 0;
+  if(chip === 'new') return (c.tags || []).includes('新弾');
+  if(chip === 'high') return p >= 100000;
+  if(chip === 'psa') return !!c.psa10;
+  if(chip === 'retro') return (c.tags || []).includes('レトロ');
+  if(chip === 'mb') return (c.tags || []).includes('マスボ');
+  if(chip === 'para') return (c.tags || []).includes('SP') || (c.tags || []).includes('パラレル') || c.rs === 'SP';
+  if(chip === 'sign') return ['AGR','SIR','ABR','SECP','SSP'].includes(c.rs) || (c.tags || []).includes('サイン');
+  if(chip === 'agr') return c.rs === 'AGR';
+  return true;
+}
+function filteredCards(){
+  const q = state.q.trim().toLowerCase();
+  const set = state.set ? g().sets.find(x => x.match === state.set) : null;
+  return g().cards.filter(c => {
+    if(set){
+      const hay = ((c.pack || '') + ' ' + (c.num || '') + ' ' + (c.set || '')).toUpperCase();
+      if(!hay.includes(String(set.match).toUpperCase())) return false;
+    }
+    if(!matchesChip(c)) return false;
+    if(!inPriceRange(c)) return false;
+    if(q){
+      const hay = [c.name,c.num,c.pack,c.rarity,(c.tags||[]).join(' '),c.note,c.title,c.set].join(' ').toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a,b) => {
+    const ba = bestOffer(a, state.area), bb = bestOffer(b, state.area);
+    const pa = ba ? ba.price : -1, pb = bb ? bb.price : -1;
+    return pb - pa || a.name.localeCompare(b.name, 'ja');
+  });
+}
+function searchResultsHTML(){
+  const rows = filteredCards();
+  if(!rows.length){
+    const set = state.set ? g().sets.find(x => x.match === state.set) : null;
+    return '<div class="empty"><span class="e-icon">🔍</span><b>見つかりませんでした</b>'
+      + 'カード名・型番・収録弾を変えるか、絞り込みを「すべて」に戻してください。'
+      + (set ? '<br><button class="btn sm" data-act="set-clear" style="max-width:230px;margin:9px auto 0">「' + esc(set.name) + '」の絞り込みを外す</button>' : '')
+      + '</div>';
+  }
+  return '<div class="list">' + rows.map((c,i) => cardRow(c, i, state.area)).join('') + '</div>';
+}
+function updateSearchResults(){
+  const rows = filteredCards();
+  const box = document.getElementById('searchResults');
+  if(box) box.innerHTML = searchResultsHTML();
+  const cnt = document.getElementById('resultCountText');
+  const set = state.set ? g().sets.find(x => x.match === state.set) : null;
+  if(cnt) cnt.innerHTML = rows.length + '<span class="sub">件のカード' + (set ? '・' + esc(set.name) : '') + '</span>';
+  const countBox = document.getElementById('resultCount');
+  if(countBox) countBox.style.display = 'flex';
+}
+
+/* ---------------- render ---------------- */
+function render(){
+  applyChrome();
+  document.getElementById('areas').innerHTML = areaPillsHTML();
+  const main = document.getElementById('main');
+  switch(state.view){
+    case 'search': main.innerHTML = viewSearch(); break;
+    case 'stores': main.innerHTML = viewStores(); break;
+    case 'favs': main.innerHTML = viewFavs(); break;
+    case 'estimate': main.innerHTML = viewEstimate(); break;
+    case 'box': main.innerHTML = viewBox(); break;
+    case 'psa': main.innerHTML = viewPsa(); break;
+    case 'gap': main.innerHTML = viewGap(); break;
+    case 'saya': main.innerHTML = viewSaya(); break;
+    case 'guarantee': main.innerHTML = viewGuarantee(); break;
+    default: main.innerHTML = viewHome();
+  }
+  if(state.view === 'search'){
+    updateSearchResults();
+  }
+  updateTabbar();
+}
+
+/* ---------------- routing ---------------- */
+function parseHash(){
+  const raw = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  const parts = raw.split('/');
+  const gk = GAMES[parts[0]] ? parts[0] : null;
+  const view = VIEWS.includes(parts[1]) ? parts[1] : 'home';
+  return {gk, view};
+}
+function onHashChange(){
+  const p = parseHash();
+  if(!p.gk){
+    history.replaceState(null, '', '#' + state.game);
+    return;
+  }
+  if(p.gk !== state.game){
+    state.game = p.gk;
+    state.area = savedAreaFor(p.gk);
+    save(STORE_KEYS.game, p.gk);
+    state.q = ''; state.chip = 'all'; state.price = 'all'; state.set = null;
+  }
+  state.view = p.view;
+  render();
+  window.scrollTo(0, 0);
+}
+function init(){
+  const p = parseHash();
+  if(p.gk){
+    state.game = p.gk;
+    state.area = savedAreaFor(state.game);
+  } else {
+    history.replaceState(null, '', '#' + state.game);
+  }
+  state.view = p.view;
+  document.body.dataset.game = state.game;
+  render();
+
+  document.addEventListener('click', e => {
+    const gopt = e.target.closest('[data-game-opt]');
+    if(gopt){ switchGame(gopt.dataset.gameOpt); return; }
+    const actEl = e.target.closest('[data-act]');
+    if(actEl){
+      const act = actEl.dataset.act;
+      if(act === 'nav'){ navigate(actEl.dataset.view); return; }
+      if(act === 'area'){ setArea(actEl.dataset.area); return; }
+      if(act === 'price'){ setPrice(actEl.dataset.price); return; }
+      if(act === 'chip'){ setChip(actEl.dataset.chip); return; }
+      if(act === 'set'){
+        const next = actEl.dataset.set;
+        state.q=''; state.chip='all'; state.price='all';
+        state.set = (state.set === next) ? null : next;
+        if(state.view === 'search'){ render(); } else { navigate('search', {keepFilters:true}); }
+        return;
+      }
+      if(act === 'set-clear'){ state.set = null; render(); return; }
+      if(act === 'q-clear'){ state.q=''; state.chip='all'; state.price='all'; state.set=null; render(); return; }
+      if(act === 'game-sheet'){ openGameSheet(); return; }
+      if(act === 'close'){ closeSheet(); return; }
+      if(act === 'backdrop'){ closeSheet(); return; }
+      if(act === 'fav'){ toggleFav(actEl.dataset.id); return; }
+      if(act === 'add'){ addEst(actEl.dataset.id); return; }
+      if(act === 'qty'){ setQty(actEl.dataset.id, Number(actEl.dataset.delta)); return; }
+      if(act === 'est-remove'){ removeEst(actEl.dataset.id); return; }
+      if(act === 'est-clear'){ clearEst(); return; }
+      if(act === 'area-all'){ state.area = 'all'; persistArea(); render(); if(state.sheetCard){ const id = state.sheetCard; setTimeout(() => openCard(id), 0); } return; }
+      return;
+    }
+    const cardEl = e.target.closest('[data-card]');
+    if(cardEl){ openCard(cardEl.dataset.card); return; }
+    const shopEl = e.target.closest('[data-shop]');
+    if(shopEl){ openStore(shopEl.dataset.shop); return; }
+    const boxEl = e.target.closest('[data-box]');
+    if(boxEl){ openBox(boxEl.dataset.box); return; }
+  });
+
+  document.addEventListener('input', e => {
+    if(e.target.matches('[data-search-input]')){
+      state.q = e.target.value;
+      if(state.view === 'search') updateSearchResults();
+    }
+  });
+
+  document.addEventListener('submit', e => {
+    if(!e.target.matches('[data-search-form]')) return;
+    e.preventDefault();
+    const input = e.target.querySelector('[data-search-input]');
+    state.q = input ? input.value : state.q;
+    if(state.view !== 'search'){ navigate('search'); }
+    else { updateSearchResults(); }
+  });
+
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape' && modalRoot.classList.contains('open')){ closeSheet(); }
+    if(e.key === 'Tab' && modalRoot.classList.contains('open')){
+      const f = [...modalRoot.querySelectorAll('button,[href],input,select,textarea')].filter(el => el.offsetParent !== null && !el.disabled);
+      if(f.length){
+        const first = f[0], last = f[f.length-1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    }
+    if(e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && state.view === 'search'){
+      const inp = document.querySelector('[data-search-input]');
+      if(inp){ e.preventDefault(); inp.focus(); }
+    }
+  });
+
+  window.addEventListener('hashchange', onHashChange);
+}
+init();
+</script>
+</body>
+</html>
