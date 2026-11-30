@@ -617,6 +617,7 @@ state.area = savedAreaFor(state.game);
 /* ---------------- helpers ---------------- */
 const g = () => GAMES[state.game];
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const metaOf = c => [c.num, c.pack].filter(Boolean).join(' · ');
 const fmt = n => '¥' + Number(n).toLocaleString('ja-JP');
 function fmtShort(n){
   if(n == null) return '—';
@@ -826,7 +827,7 @@ function cardRow(c, i, area, opts){
     : '<span class="rank' + (i < 3 ? ' r' + (i+1) : '') + '">' + (i+1) + '</span>';
   return '<div class="row"><button class="row-main' + (opts.rank === false ? ' no-rank' : '') + '" data-card="' + esc(c.id) + '" aria-label="' + esc(c.name + ' ' + c.num) + ' の詳細">'
     + rank
-    + '<span class="cbody"><span class="cname">' + esc(c.name) + '</span><span class="cmeta">' + esc(c.num) + ' · ' + esc(c.pack) + '</span></span>'
+    + '<span class="cbody"><span class="cname">' + esc(c.name) + '</span><span class="cmeta">' + esc(metaOf(c)) + '</span></span>'
     + priceCell(c, area, opts.hideShop)
     + '</button></div>';
 }
@@ -899,7 +900,7 @@ function viewHome(){
   if(pick){
     html += '<button class="hero-pick" data-card="' + esc(pick.c.id) + '" aria-label="' + esc(pick.c.name) + ' の詳細">'
       + '<span class="hp-body"><span class="hp-tag">' + (latestTop ? '最新弾イチオシ' : '今日のイチオシ') + '</span>'
-      + '<span class="hp-name">' + esc(pick.c.name) + '</span><span class="hp-meta">' + esc(pick.c.num) + ' · ' + esc(pick.c.pack) + '</span></span>'
+      + '<span class="hp-name">' + esc(pick.c.name) + '</span><span class="hp-meta">' + esc(metaOf(pick.c)) + '</span></span>'
       + '<span class="hp-price"><b>' + fmt(pick.b.price) + '</b><small>' + esc(shopLabel(pick.b.shop)) + '・' + esc(pick.b.d) + '</small></span>'
       + '</button>';
   } else {
@@ -1028,7 +1029,7 @@ function viewFavs(){
   }
   html += '<div class="list">' + cards.map(c => '<div class="row" style="grid-template-columns:1fr auto">'
     + '<button class="row-main no-rank" data-card="' + esc(c.id) + '">'
-      + '<span class="cbody"><span class="cname">' + esc(c.name) + '</span><span class="cmeta">' + esc(c.num) + ' · ' + esc(c.pack) + '</span></span>'
+      + '<span class="cbody"><span class="cname">' + esc(c.name) + '</span><span class="cmeta">' + esc(metaOf(c)) + '</span></span>'
       + priceCell(c, 'all') + '</button>'
     + '<button class="xbtn" data-act="fav" data-id="' + esc(c.id) + '" aria-label="お気に入りから外す" style="margin:9px 8px">×</button>'
     + '</div>').join('') + '</div>';
@@ -1098,7 +1099,7 @@ function viewPsa(){
   if(!rows.length) return html + emptyHTML('PSA10の相場はまだありません', 'このタイトル・価格帯で確認できた鑑定品相場がありません。', '🏅');
   html += '<div class="list">' + rows.map((c,i) => '<div class="row"><button class="row-main" data-card="' + esc(c.id) + '">'
     + '<span class="rank' + (i < 3 ? ' r' + (i+1) : '') + '">' + (i+1) + '</span>'
-    + '<span class="cbody"><span class="cname">' + esc(c.name) + '</span><span class="cmeta">' + esc(c.num) + ' · ' + esc(c.pack) + '</span></span>'
+    + '<span class="cbody"><span class="cname">' + esc(c.name) + '</span><span class="cmeta">' + esc(metaOf(c)) + '</span></span>'
     + '<span class="price"><b>' + fmt(c.psa10.price) + '</b><small>' + esc(c.psa10.d) + '</small></span>'
   + '</button></div>').join('') + '</div>';
   html += '<p class="sheet-note">PSA10は鑑定品の取引相場・参考価格です。店頭買取では状態・在庫で変わります。</p>';
@@ -1214,7 +1215,7 @@ function cardSheetHTML(c){
   const covered = new Set();
   shopsIn(area).forEach(s => { if(offerFor(c, s)) covered.add(s.id); });
   const unpriced = shopsIn(area).length - covered.size;
-  let html = sheetHeadHTML('カード詳細', c.num + ' · ' + c.pack);
+  let html = sheetHeadHTML('カード詳細', metaOf(c));
   html += '<div class="card-top">' + thumbHTML(c, 'card-img') + '<div style="min-width:0;flex:1"><span class="badge-rs">' + esc(c.rs || c.rarity || 'CARD') + '</span>'
     + '<div class="card-title">' + esc(c.name) + '</div>'
     + '<div class="card-sub"><span class="num">' + esc(c.num) + '</span> ' + esc(c.pack) + (c.rarity ? ' ／ ' + esc(c.rarity) : '') + '</div></div></div>';
