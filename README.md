@@ -28,9 +28,10 @@
 | `source/yugioh.json` | 遊戯王OCGの店舗・カード・お知らせ |
 | `tools/scrape_gcg_official.py` | ガンダム公式カードリスト（収録弾ごとの型番・パラレル画像・カード名）を取得 |
 | `tools/build_gcg_cards.py` | 遊々亭買取TSV＋公式カードリスト＋フルコンプ販売価格からガンダムのカードを照合 |
+| `tools/scrape_gcg_rarity.py` | ガンダム公式の「型番_バリアントごとのレアリティ」を取得（`raw/gcg_rarity.json`） |
 | `tools/scrape_cardrush_ygo.py` | カードラッシュ 遊戯王の店頭買取表を取得（価格の高い順） |
 | `tools/fetch_ygo_official.py` | 遊戯王の各カードを公式カードデータベース（カードNo検索）で照合（型番・公式名・cid・画像URL） |
-| `tools/build_ygo_cards.py` | カードラッシュ＋トレトク＋フルコンプから遊戯王のカードを組み立て |
+| `tools/build_ygo_cards.py` | 遊戯王の**価格だけ**を更新（カード同定は検証済みの `raw/ygo_cards.json` を保持） |
 | `tools/scrape_fullcomp.py` | フルコンプONLINE（Shopify）の販売価格を取得（`gcg` / `yocg`） |
 | `tools/build_new_titles.py` | `source/gundam.json` と `source/yugioh.json` を生成 |
 | `raw/yuyu_gcg_buy.tsv` | 遊々亭 ガンダムカードゲーム 買取リスト（12/01取得・型番/レアリティ/カード名/買取価格） |
