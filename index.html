@@ -1357,7 +1357,7 @@ function cardSheetHTML(c){
   if(groups.length){
     html += '<table class="tbl"><thead><tr><th>店舗</th><th style="text-align:right">買取</th><th style="text-align:right">確認日</th></tr></thead><tbody>'
       + groups.map(x => '<tr><td class="shop">' + esc(shopLabel(x.shop)) + xLink(x.shop)
-          + '<em>' + (isChainCommon(x.shop) ? 'チェーン共通' : esc(areaLabelLong(x.shop.area))) + (x.areas.length > 1 ? '（' + x.areas.map(areaLabel).join('・') + '）' : '') + '</em></td>'
+          + '<em>' + (isChainCommon(x.shop) ? 'チェーン共通' : esc(x.shop.id === 'shinsoku' ? '郵送・状態S' : areaLabelLong(x.shop.area))) + (x.areas.length > 1 ? '（' + x.areas.map(areaLabel).join('・') + '）' : '') + '</em></td>'
           + '<td class="p">' + fmt(x.price) + '</td><td class="dt">' + esc(x.d) + '</td></tr>').join('')
       + '</tbody></table>';
   } else {
