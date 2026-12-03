@@ -678,7 +678,7 @@ function matchCards(gk, qRaw){
     return false;
   });
 }
-const metaOf = c => [c.num || (c.pack ? '型番なし' : ''), c.pack].filter(Boolean).join(' · ');
+const metaOf = c => [c.num || '型番なし', c.pack || (c.num ? '' : '収録弾不明')].filter(Boolean).join(' · ');
 const fmt = n => '¥' + Number(n).toLocaleString('ja-JP');
 function fmtShort(n){
   if(n == null) return '—';
@@ -1279,7 +1279,7 @@ function cardSheetHTML(c){
   let html = sheetHeadHTML('カード詳細', metaOf(c));
   html += '<div class="card-top">' + thumbHTML(c, 'card-img') + '<div style="min-width:0;flex:1"><span class="badge-rs">' + esc(c.rs || c.rarity || 'CARD') + '</span>'
     + '<div class="card-title">' + esc(c.name) + '</div>'
-    + '<div class="card-sub"><span class="num">' + esc(c.num || '型番なし') + '</span> ' + esc(c.pack) + (c.rarity ? ' ／ ' + esc(c.rarity) : '') + '</div></div></div>';
+    + '<div class="card-sub"><span class="num">' + esc(c.num || '型番なし') + '</span> ' + esc(c.pack || (c.num ? '' : '収録弾不明')) + (c.rarity ? ' ／ ' + esc(c.rarity) : '') + '</div></div></div>';
   if((c.tags || []).length) html += '<div class="tags">' + c.tags.map(t => '<span class="tag">' + esc(t) + '</span>').join('') + '</div>';
   if(best){
     html += '<div class="best-banner"><div><div class="bb-label">最高買取（' + esc(areaLabel(area)) + '）</div><b>' + fmt(best.price) + '</b>'
